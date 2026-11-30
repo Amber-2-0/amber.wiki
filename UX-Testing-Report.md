@@ -65,7 +65,6 @@ Click a group to open its list.
 |:---:|---|---|---|
 | **P0** | [#247](https://github.com/ViktorJurczenko/amber/issues/247) Next steps on the caregiver Home with no circle | A caregiver without a circle (or whose circle was deleted) stays on an empty Home. Shows “You’re not in a care circle yet” with Create and Join. | Sprint Backlog |
 | **P0** | [#268](https://github.com/ViktorJurczenko/amber/issues/268) Refactor the Create invitation screen | Old-looking screen, the old codes board, and nothing says which circle the code is for. | Sprint Backlog |
-| **P0** | [#241](https://github.com/ViktorJurczenko/amber/issues/241) Bug fixes from the M2 team grade | The bugs listed in the M2 feedback. | Sprint Backlog |
 | **P1** | [#260](https://github.com/ViktorJurczenko/amber/issues/260) Camera permission popup | The camera is opened without asking for permission, and there’s no message when it’s refused. | Sprint Backlog |
 | **P1** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Show errors on screen instead of toasts | Errors are 2-second toasts and easy to miss (M2 report N13). Replaces the 20 toasts with one shared message. | Sprint Backlog |
 
