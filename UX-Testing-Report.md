@@ -24,7 +24,7 @@
 | **P2** · polish | — | — | 1 | 2 |
 | No priority yet | 3 | — | — | — |
 
-Since 12 November, **4 issues from the M2 report are fixed**, 2 are partly fixed, 2 no longer apply and the P0 sign-out warning is in review.
+Since 12 November, **6 issues from the M2 report are fixed**, 2 no longer apply and the P0 sign-out warning is in review.
 
 ---
 
@@ -103,8 +103,3 @@ Already done from the coaches’ list: zoom on pictures (#252), what Amber is fo
 | **P2** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Needed for #313. | Sprint Backlog |
 
 </details>
-
----
-
-## Still open from the M2 report, with no task yet
-
