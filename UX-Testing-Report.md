@@ -6,7 +6,7 @@
 
 ## At a glance
 
-**17 open tasks** for #53 on the Scrum Board: 6 from UX testing, 5 from the coaches’ M2 feedback, 2 from PR reviews and 4 other follow-ups. All of them are in Sprint 9.
+**20 open tasks** for #53 on the Scrum Board: 6 from UX testing, 8 from the coaches’ M2 feedback, 2 from PR reviews and 4 other follow-ups. They are all in Sprint 8 or 9.
 
 > [!IMPORTANT]
 > **Fix first:** the P0 tasks. They leave people stuck or hide memories.
@@ -15,14 +15,15 @@
 > 2. Family members can’t see or fix what they uploaded ([#51](https://github.com/ViktorJurczenko/amber/issues/51)).
 > 3. Texts don’t show on a person’s page ([#305](https://github.com/ViktorJurczenko/amber/issues/305)).
 > 4. The Create invitation screen doesn’t say which circle the code is for ([#268](https://github.com/ViktorJurczenko/amber/issues/268)).
+> 5. Signing in offline sends people to Google’s error screen ([#251](https://github.com/ViktorJurczenko/amber/issues/251)).
 
 | | UX testing | Coaches (M2) | PR reviews | Other |
 |---|:---:|:---:|:---:|:---:|
-| **P0** · blocking or missing feature | 2 | 3 | — | — |
+| **P0** · blocking or missing feature | 2 | 6 | — | — |
 | **P1** · confusing flow | 4 | 2 | 1 | 2 |
 | **P2** · polish | — | — | 1 | 2 |
 
-Since 12 November, **3 issues from the M2 report are fixed**, 2 are partly fixed, 2 no longer apply and the P0 sign-out warning is in review.
+Since 12 November, **4 issues from the M2 report are fixed**, 2 are partly fixed, 2 no longer apply and the P0 sign-out warning is in review.
 
 ---
 
@@ -31,6 +32,7 @@ Since 12 November, **3 issues from the M2 report are fixed**, 2 are partly fixed
 | Issue from the M2 report | Now | PR |
 |---|---|---|
 | Pictures can’t be zoomed | **Fixed.** Tap a picture to open it full screen and zoom. | #279 |
+| Nothing on sign-in says what Amber is for; the terms line led nowhere | **Fixed.** Sign-in explains the app and links the Terms of Service and Privacy Policy. | #280 |
 | “See Texts” does nothing | **Fixed.** Texts can be uploaded and read. | #5, #222, #230 |
 | After pressing Back, a new role or name is silently ignored | **Fixed.** The form loads the saved profile and updates it. | #26 |
 | The invite code can’t be copied or shared | **Partly fixed.** It can be copied; sharing is still missing. | #2 |
@@ -59,14 +61,20 @@ Click a group to open its list.
 </details>
 
 <details>
-<summary><b>From the coaches (M2)</b> — 5 tasks · 3 P0</summary>
+<summary><b>From the coaches (M2)</b> — 8 tasks · 6 P0</summary>
 
 | | Task | What it fixes | Status |
 |:---:|---|---|---|
 | **P0** | [#247](https://github.com/ViktorJurczenko/amber/issues/247) Next steps on the caregiver Home with no circle | A caregiver without a circle (or whose circle was deleted) stays on an empty Home. Shows “You’re not in a care circle yet” with Create and Join. | Sprint Backlog |
 | **P0** | [#268](https://github.com/ViktorJurczenko/amber/issues/268) Refactor the Create invitation screen | Old-looking screen, the old codes board, and nothing says which circle the code is for. | Sprint Backlog |
+| **P0** | [#242](https://github.com/ViktorJurczenko/amber/issues/242) Warn about unsent photos on sign-out | Signing out deletes photos that weren’t sent, with no warning. | In Development · MeiliV · #312 |
+| **P0** | [#250](https://github.com/ViktorJurczenko/amber/issues/250) Center all titles and block landscape | Titles are aligned differently across screens, and landscape broke several layouts. | In Review · feiyang2521 · #300 merged |
+| **P0** | [#251](https://github.com/ViktorJurczenko/amber/issues/251) Amber’s offline message instead of Google’s error screen | Signing in offline fails with no message (M2 report N6). Also adds an offline message to account deletion. | Sprint Backlog · Alaabrine |
+| **P0** | [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer | The same Firebase error doesn’t always give the same message on every screen. | In Development · ViktorJurczenko |
 | **P1** | [#260](https://github.com/ViktorJurczenko/amber/issues/260) Camera permission popup | The camera is opened without asking for permission, and there’s no message when it’s refused. | Sprint Backlog |
 | **P1** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Show errors on screen instead of toasts | Errors are 2-second toasts and easy to miss (M2 report N13). Replaces the 20 toasts with one shared message. | Sprint Backlog |
+
+Already done from the coaches’ list: zoom on pictures (#252), what Amber is for and the terms on sign-in (#248, #249), navigation based on Firebase (#243), removing commented-out code (#253) and fixing the CI unit tests (#262).
 
 </details>
 
@@ -97,16 +105,15 @@ Click a group to open its list.
 ## Still open from the M2 report, with no task yet
 
 - Place shows the address instead of its name (e.g. EPFL).
-- Future dates can be chosen on upload.
-- No timer, red dot or level while recording audio (N3), and no confirmation before deleting a recording (N5).
+- Later months and days of this year can be chosen on upload (the year itself now stops at this year).
+- No timer or red dot while recording audio (N3; a level waveform was added), and no confirmation before deleting a recording (N5).
 - No confirmation of which circle a patient joined.
-- Sign-in offline fails with no message (N6).
-- Delete account: no confirm dialog and no “Account deleted” message (N10).
+- Delete account: no confirm dialog and no “Account deleted” message (N10). #251 only adds an offline message there.
 - Bottom bar has no labels and inactive icons are hard to see (N15).
 
 ## Next steps
 
-1. Finish the P0 tasks (#51, #247, #268, #305) before the next test build.
+1. Finish the P0 tasks (#51, #247, #251, #268, #305) before the next test build.
 2. Merge #312 so sign-out warns about unsent photos.
 3. Make tasks for the M2 issues above that don’t have one yet.
 4. Re-test on that build with the same task list as last time: sign in, create a circle, invite the patient, upload a photo, record a voice memo, browse as the patient.
