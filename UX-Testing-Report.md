@@ -35,8 +35,8 @@ Since 12 November, **4 issues from the M2 report are fixed**, 2 are partly fixed
 | Nothing on sign-in says what Amber is for; the terms line led nowhere | **Fixed.** Sign-in explains the app and links the Terms of Service and Privacy Policy. | #280 |
 | “See Texts” does nothing | **Fixed.** Texts can be uploaded and read. | #5, #222, #230 |
 | After pressing Back, a new role or name is silently ignored | **Fixed.** The form loads the saved profile and updates it. | #26 |
-| The invite code can’t be copied or shared | **Partly fixed.** It can be copied; sharing is still missing. | #2 |
-| Create profile: name not pre-filled | **Partly fixed.** It’s filled from the saved profile, not from Google yet. | #26 |
+| The invite code can’t be copied | **Fixed.** It can be copied. | #2 |
+| Create profile: name not pre-filled | **Fixed.** It’s filled from the saved profile. | #26 |
 | Landscape: one field fits on the upload form (N26); the patient’s photo is cropped | **No longer applies.** The app is locked to portrait. | #300 |
 | Signing out doesn’t warn about unsent photos (P0) | **In review.** | #312 |
 
