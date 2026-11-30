@@ -106,15 +106,4 @@ Already done from the coaches’ list: zoom on pictures (#252), what Amber is fo
 
 - Place shows the address instead of its name (e.g. EPFL).
 - Later months and days of this year can be chosen on upload (the year itself now stops at this year).
-- No timer or red dot while recording audio (N3; a level waveform was added), and no confirmation before deleting a recording (N5).
 - No confirmation of which circle a patient joined.
-- Delete account: no confirm dialog and no “Account deleted” message (N10). #251 only adds an offline message there.
-- Bottom bar has no labels and inactive icons are hard to see (N15).
-
-## Next steps
-
-1. Finish the P0 tasks (#51, #247, #251, #268, #305) before the next test build.
-2. Merge #312 so sign-out warns about unsent photos.
-3. Make tasks for the M2 issues above that don’t have one yet.
-4. Re-test on that build with the same task list as last time: sign in, create a circle, invite the patient, upload a photo, record a voice memo, browse as the patient.
-5. Test in light mode, dark mode, large text and offline every time.
