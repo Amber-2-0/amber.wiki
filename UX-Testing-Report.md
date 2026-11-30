@@ -6,7 +6,7 @@
 
 ## At a glance
 
-**20 open tasks** for #53 on the Scrum Board: 6 from UX testing, 8 from the coaches’ M2 feedback, 2 from PR reviews and 4 other follow-ups. They are all in Sprint 8 or 9.
+**23 open tasks** for #53 on the Scrum Board: 9 from UX testing, 8 from the coaches’ M2 feedback, 2 from PR reviews and 4 other follow-ups. They are all in Sprint 8 or 9.
 
 > [!IMPORTANT]
 > **Fix first:** the P0 tasks. They leave people stuck or hide memories.
@@ -22,6 +22,7 @@
 | **P0** · blocking or missing feature | 2 | 6 | — | — |
 | **P1** · confusing flow | 4 | 2 | 1 | 2 |
 | **P2** · polish | — | — | 1 | 2 |
+| No priority yet | 3 | — | — | — |
 
 Since 12 November, **4 issues from the M2 report are fixed**, 2 are partly fixed, 2 no longer apply and the P0 sign-out warning is in review.
 
@@ -47,7 +48,7 @@ Since 12 November, **4 issues from the M2 report are fixed**, 2 are partly fixed
 Click a group to open its list.
 
 <details>
-<summary><b>From UX testing</b> — 6 tasks · 2 P0</summary>
+<summary><b>From UX testing</b> — 9 tasks · 2 P0</summary>
 
 | | Task | What it fixes | Status |
 |:---:|---|---|---|
@@ -57,6 +58,9 @@ Click a group to open its list.
 | **P1** | [#298](https://github.com/ViktorJurczenko/amber/issues/298) Make the location field clearer | “Another place” wasn’t understood as an address field, and the places found pushed the form down or went off screen. Applies to all three upload screens. | Sprint Backlog |
 | **P1** | [#299](https://github.com/ViktorJurczenko/amber/issues/299) Say what the calendar is for on Home | The calendar sits under the greeting with no title, and testers weren’t sure what it showed. Adds “Your appointments”. | Sprint Backlog |
 | **P1** | [#306](https://github.com/ViktorJurczenko/amber/issues/306) Fix the add-person popup on Upload Audio | The Add button stays greyed out after filling in the names. | Sprint Backlog |
+| — | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Show a place’s name instead of its address | Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” (M2 report). | Sprint Backlog |
+| — | [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future | The year stops at this year, but a later month or day this year can still be picked (M2 report). | Sprint Backlog |
+| — | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Say which circle you joined | After redeeming a code, Home opens without saying which circle you joined (M2 report). | Sprint Backlog |
 
 </details>
 
@@ -104,6 +108,3 @@ Already done from the coaches’ list: zoom on pictures (#252), what Amber is fo
 
 ## Still open from the M2 report, with no task yet
 
-- Place shows the address instead of its name (e.g. EPFL).
-- Later months and days of this year can be chosen on upload (the year itself now stops at this year).
-- No confirmation of which circle a patient joined.
