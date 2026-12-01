@@ -20,9 +20,8 @@
 | | UX testing | Coaches (M2) | PR reviews | Other |
 |---|:---:|:---:|:---:|:---:|
 | **P0** · blocking or missing feature | 2 | 6 | — | — |
-| **P1** · confusing flow | 4 | 2 | 1 | 2 |
-| **P2** · polish | — | — | 1 | 2 |
-| No priority yet | 3 | — | — | — |
+| **P1** · confusing flow | 6 | 2 | 1 | 2 |
+| **P2** · polish | 1 | — | 1 | 2 |
 
 Since 12 November, **6 issues from the M2 report are fixed**, 2 no longer apply and the P0 sign-out warning is in review.
 
@@ -58,9 +57,9 @@ Click a group to open its list.
 | **P1** | [#298](https://github.com/ViktorJurczenko/amber/issues/298) Make the location field clearer | “Another place” wasn’t understood as an address field, and the places found pushed the form down or went off screen. Applies to all three upload screens. | Sprint Backlog |
 | **P1** | [#299](https://github.com/ViktorJurczenko/amber/issues/299) Say what the calendar is for on Home | The calendar sits under the greeting with no title, and testers weren’t sure what it showed. Adds “Your appointments”. | Sprint Backlog |
 | **P1** | [#306](https://github.com/ViktorJurczenko/amber/issues/306) Fix the add-person popup on Upload Audio | The Add button stays greyed out after filling in the names. | Sprint Backlog |
-| — | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Show a place’s name instead of its address | Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” (M2 report). | Sprint Backlog |
-| — | [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future | The year stops at this year, but a later month or day this year can still be picked (M2 report). | Sprint Backlog |
-| — | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Say which circle you joined | After redeeming a code, Home opens without saying which circle you joined (M2 report). | Sprint Backlog |
+| **P1** | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Show a place’s name instead of its address | Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” (M2 report). | Sprint Backlog |
+| **P1** | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Say which circle you joined | After redeeming a code, Home opens without saying which circle you joined (M2 report). | Sprint Backlog |
+| **P2** | [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future | The year stops at this year, but a later month or day this year can still be picked (M2 report). | Sprint Backlog |
 
 </details>
 
