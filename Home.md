@@ -112,8 +112,7 @@ It can be looked in further details [here](https://excalidraw.com/#json=thM34xkx
 ### Navigation Diagram
 
 <img width="212" height="376" alt="image" src="https://github.com/user-attachments/assets/2e72f65f-945a-4652-a852-e7cf07a65ee3" />
-<img width="484" height="415" alt="image" src="https://github.com/user-attachments/assets/3d464f80-ba2b-4321-94de-a71e1df62948" />
-
+<img width="497" height="403" alt="image" src="https://github.com/user-attachments/assets/17b87050-ee65-4602-811f-99ba715fc084" />
 
 
 This draft doesn't have the navigation connection explications, to see them look directly on the excalidraw:
