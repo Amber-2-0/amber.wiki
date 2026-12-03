@@ -99,9 +99,9 @@ We use **Model-View-ViewModel (MVVM)** architecture. The ViewModels **never** im
 
 ### Architecture Diagram
 
-<a href="https://github.com/user-attachments/assets/4862753b-1e19-4052-92ed-71a2c476c32d"><img alt="Architecture diagram" src="https://github.com/user-attachments/assets/4862753b-1e19-4052-92ed-71a2c476c32d" /></a>
+<img width="1067" height="600" alt="image" src="https://github.com/user-attachments/assets/ac0fc0a3-30f7-415a-9700-bddb60e81055" />
 
-It can be looked in further details [here](https://excalidraw.com/#json=thM34xkxk8n2Br4gRIo2Q,xVeCEJKcU2GzS00YbmkREA)
+It can be looked in further details [here](https://excalidraw.com/#json=CkI_ogrMKIf7fEdWEFCA1,3azvkyNvJK9UGWv8Ed76iA)
 
 > *This is a preliminary draft, which will evolve as our work progresses.*
 
