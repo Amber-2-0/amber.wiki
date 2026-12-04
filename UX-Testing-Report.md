@@ -8,7 +8,7 @@
 
 **Sprint 8 is closed.** 9 bug fixes from the coaches’ M2 feedback are done, including all the P0 ones that were in progress (sign-out warning, centred titles, offline message).
 
-**Sprint 9 has 42 tasks:** 7 bug fixes, 27 features and 8 refactors. 32 of them are P0.
+**Sprint 9 has 42 tasks:** 7 bug fixes, 27 features (functional bug fixes) and 8 refactors. 32 of them are P0.
 
 > [!IMPORTANT]
 > **Fix first:** the P0 bugs. They leave people stuck or show the wrong thing.
@@ -81,7 +81,7 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 </details>
 
 <details>
-<summary><b>Features · P0</b> — 20 tasks</summary>
+<summary><b>Features/Functional bug fixes · P0</b> — 20 tasks</summary>
 
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
@@ -109,7 +109,7 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 </details>
 
 <details>
-<summary><b>Features · P1 and P2</b> — 7 tasks</summary>
+<summary><b>Features/Functional bug fixes · P1 and P2</b> — 7 tasks</summary>
 
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
