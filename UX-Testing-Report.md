@@ -141,15 +141,3 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 </details>
 
 Still on the Sprint Backlog but not in this plan: [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer (ViktorJurczenko) and [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future.
-
-### Other work this sprint
-
-| Who | Task |
-|---|---|
-| Alaa | Fix the Sonar issues for M3; update the architecture diagram |
-| Camille | Keep the BOTA file updated with what we plan and what comes up during the week |
-| Lou-Anne | Update the README |
-| Mary | Check that every TODO and FIXME is handled and removed |
-| Meili | Draft the BOTA speech (with Neha) |
-| Neha | Draft the BOTA speech (with Meili) |
-| Viktor | Move the GitHub repository to the organisation |
