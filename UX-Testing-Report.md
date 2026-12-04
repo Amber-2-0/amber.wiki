@@ -71,10 +71,10 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
 | **P0** | [#306](https://github.com/ViktorJurczenko/amber/issues/306) Upload Audio: the Add button in the add-person popup is never enabled | Really small | UX testing | Lou-Anne |
-| **P0** | [#267](https://github.com/ViktorJurczenko/amber/issues/267) Upload Text: fix related people and location | Medium | Team | Mary |
-| **P0** | [#341](https://github.com/ViktorJurczenko/amber/issues/341) Person page is patient-only but caregivers can open it: send caregivers through the patient navigation | Medium | Team | Camille |
-| **P0** | [#342](https://github.com/ViktorJurczenko/amber/issues/342) Screens show text while loading that changes once loaded (e.g. the person page title) | Medium | Team | Camille |
-| **P0** | [#343](https://github.com/ViktorJurczenko/amber/issues/343) Caregiver Home reloads every time you open it | Medium | Team | Meili |
+| **P0** | [#267](https://github.com/ViktorJurczenko/amber/issues/267) Upload Text: fix related people and location | Medium | UX testing | Mary |
+| **P0** | [#341](https://github.com/ViktorJurczenko/amber/issues/341) Person page is patient-only but caregivers can open it: send caregivers through the patient navigation | Medium | UX testing | Camille |
+| **P0** | [#342](https://github.com/ViktorJurczenko/amber/issues/342) Screens show text while loading that changes once loaded (e.g. the person page title) | Medium | UX testing | Camille |
+| **P0** | [#343](https://github.com/ViktorJurczenko/amber/issues/343) Caregiver Home reloads every time you open it | Medium | UX testing | Meili |
 | **P0** | [#263](https://github.com/ViktorJurczenko/amber/issues/263) Audio gets stuck or keeps playing after you leave the screen | Medium | PR review | Lou-Anne |
 | **P0** | [#328](https://github.com/ViktorJurczenko/amber/issues/328) Onboarding profile photo fix (Viktor's comment) | ? | PR review | Viktor |
 
@@ -85,27 +85,27 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
-| **P0** | [#329](https://github.com/ViktorJurczenko/amber/issues/329) Change the information text on Saved places | Really small | Team | Mary |
-| **P0** | [#330](https://github.com/ViktorJurczenko/amber/issues/330) Go somewhere: move the memories to the bottom | Medium | Team | Neha |
+| **P0** | [#329](https://github.com/ViktorJurczenko/amber/issues/329) Change the information text on Saved places | Really small | UX testing | Mary |
+| **P0** | [#330](https://github.com/ViktorJurczenko/amber/issues/330) Go somewhere: move the memories to the bottom | Medium | UX testing | Neha |
 | **P0** | [#331](https://github.com/ViktorJurczenko/amber/issues/331) Rename “patient / caregiver / care circle” into less medical words (Alzheimer Vaud) | Small | Alzheimer Vaud | Meili |
 | **P0** | [#305](https://github.com/ViktorJurczenko/amber/issues/305) Show texts on a person's page (call the display-text story) | Really small / small | UX testing | Mary |
-| **P0** | [#332](https://github.com/ViktorJurczenko/amber/issues/332) Related-person buttons: long names wrap onto several lines | Really small / small | Team | Camille |
-| **P0** | [#333](https://github.com/ViktorJurczenko/amber/issues/333) Add a picture in the add-person popup | Big | Team | Alaa |
-| **P0** | [#282](https://github.com/ViktorJurczenko/amber/issues/282) Calendar popup: a day's appointments | 2 medium + 1 small | Team | Lou-Anne |
+| **P0** | [#332](https://github.com/ViktorJurczenko/amber/issues/332) Related-person buttons: long names wrap onto several lines | Really small / small | UX testing | Camille |
+| **P0** | [#333](https://github.com/ViktorJurczenko/amber/issues/333) Add a picture in the add-person popup | Big | UX testing | Alaa |
+| **P0** | [#282](https://github.com/ViktorJurczenko/amber/issues/282) Calendar popup: a day's appointments | 2 medium + 1 small | UX testing | Lou-Anne |
 | **P0** | [#334](https://github.com/ViktorJurczenko/amber/issues/334) Calendar: show today in another colour or in bold | Small | UX testing | Meili |
-| **P0** | [#60](https://github.com/ViktorJurczenko/amber/issues/60) End-to-end test: memories on the patient's map | Enormous | Team | Neha |
-| **P0** | [#35](https://github.com/ViktorJurczenko/amber/issues/35) End-to-end test: uploading audio through data/media | Medium | Team | Viktor |
+| **P0** | [#60](https://github.com/ViktorJurczenko/amber/issues/60) End-to-end test: memories on the patient's map | Enormous | UX testing | Neha |
+| **P0** | [#35](https://github.com/ViktorJurczenko/amber/issues/35) End-to-end test: uploading audio through data/media | Medium | UX testing | Viktor |
 | **P0** | [#247](https://github.com/ViktorJurczenko/amber/issues/247) Caregiver Home with no circle: show the next steps | Really small | Coaches (M2) | Camille |
 | **P0** | [#260](https://github.com/ViktorJurczenko/amber/issues/260) Camera permission popup | Enormous | Coaches (M2) | Neha |
 | **P0** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Errors on screen instead of 2-second toasts: one shared helper that shows a popup | Big | Coaches (M2) | Camille |
 | **P0** | [#52](https://github.com/ViktorJurczenko/amber/issues/52) Upload Picture: show the chosen picture | Medium | UX testing | Lou-Anne |
-| **P0** | [#321](https://github.com/ViktorJurczenko/amber/issues/321) Patient-sized popup for adding an appointment (1 of 3 parts done) | 3 small | Team | Lou-Anne |
-| **P0** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Medium | Team | Alaa |
-| **P0** | [#313](https://github.com/ViktorJurczenko/amber/issues/313) Create profile: remove the picture you just chose (frontend, needs #333) | Small | Team | Alaa |
+| **P0** | [#321](https://github.com/ViktorJurczenko/amber/issues/321) Patient-sized popup for adding an appointment (1 of 3 parts done) | 3 small | UX testing | Lou-Anne |
+| **P0** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Medium | UX testing | Alaa |
+| **P0** | [#313](https://github.com/ViktorJurczenko/amber/issues/313) Create profile: remove the picture you just chose (frontend, needs #333) | Small | UX testing | Alaa |
 | **P0** | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” instead of “EPFL” | Medium | UX testing | Neha |
 | **P0** | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Caregiver Home says which circle you're in, and switches to the new circle after joining one | Small | UX testing | Camille |
-| **P0** | [#287](https://github.com/ViktorJurczenko/amber/issues/287) Repeat an appointment (frontend) | Enormous | Team | Viktor |
-| **P0** | Map: open texts from the media popup (call See Texts) | Really small | Team | Meili |
+| **P0** | [#287](https://github.com/ViktorJurczenko/amber/issues/287) Repeat an appointment (frontend) | Enormous | UX testing | Viktor |
+| **P0** | Map: open texts from the media popup (call See Texts) | Really small | UX testing | Meili |
 
 </details>
 
@@ -114,13 +114,13 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
-| **P1** | [#336](https://github.com/ViktorJurczenko/amber/issues/336) Popups: keep the header (close button and title) visible when scrolling | Small | Team | Meili |
+| **P1** | [#336](https://github.com/ViktorJurczenko/amber/issues/336) Popups: keep the header (close button and title) visible when scrolling | Small | UX testing | Meili |
 | **P1** | [#299](https://github.com/ViktorJurczenko/amber/issues/299) Home: “Your appointments” above the calendar, and an explanation under it (orange circle, how it works; see Figma) | Small | UX testing | Viktor |
-| **P1** | [#337](https://github.com/ViktorJurczenko/amber/issues/337) UI conventions: add the rules for centring titles | Really small | Team | Lou-Anne |
-| **P1** | [#338](https://github.com/ViktorJurczenko/amber/issues/338) Show a pin when the patient looks up a place | Small | Team | Meili |
+| **P1** | [#337](https://github.com/ViktorJurczenko/amber/issues/337) UI conventions: add the rules for centring titles | Really small | UX testing | Lou-Anne |
+| **P1** | [#338](https://github.com/ViktorJurczenko/amber/issues/338) Show a pin when the patient looks up a place | Small | UX testing | Meili |
 | **P2** | [#257](https://github.com/ViktorJurczenko/amber/issues/257) “Saved” message after saving an appointment | Small | PR review | Camille |
-| **P2** | [#339](https://github.com/ViktorJurczenko/amber/issues/339) Upload: pick the place by tapping on the map | Big | Team | Meili |
-| **P2** | [#340](https://github.com/ViktorJurczenko/amber/issues/340) A deleted caregiver account becomes a Person, so media that mention them keep the link | Big / enormous | Team | Neha |
+| **P2** | [#339](https://github.com/ViktorJurczenko/amber/issues/339) Upload: pick the place by tapping on the map | Big | UX testing | Meili |
+| **P2** | [#340](https://github.com/ViktorJurczenko/amber/issues/340) A deleted caregiver account becomes a Person, so media that mention them keep the link | Big / enormous | UX testing | Neha |
 
 </details>
 
@@ -130,13 +130,13 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
 | **P0** | [#268](https://github.com/ViktorJurczenko/amber/issues/268) Refactor the Create invitation screen (Figma first) | Big | Coaches (M2) | Mary |
-| **P0** | [#335](https://github.com/ViktorJurczenko/amber/issues/335) Amber shouldn't be presented as a person: remove it from Guidance and check other places | Really small | Team | Meili |
+| **P0** | [#335](https://github.com/ViktorJurczenko/amber/issues/335) Amber shouldn't be presented as a person: remove it from Guidance and check other places | Really small | UX testing | Meili |
 | **P0** | [#344](https://github.com/ViktorJurczenko/amber/issues/344) Media card: add space between Show more / Show less and the place | Really small | UX testing | Camille |
 | **P0** | [#345](https://github.com/ViktorJurczenko/amber/issues/345) In French, “Annuler” reads oddly where nothing is being cancelled; use “Retour” there | Really small / small | UX testing | Alaa |
 | **P0** | [#297](https://github.com/ViktorJurczenko/amber/issues/297) Refactor the caregiver Parameters screen (Figma “IDEA - PARAMETER CAREGIVER”) | Medium | UX testing | Meili |
 | **P1** | [#298](https://github.com/ViktorJurczenko/amber/issues/298) Upload Picture: places listed under the field, and “Enter an address” instead of “Another place” | Small / medium | UX testing | Neha |
-| **P1** | [#233](https://github.com/ViktorJurczenko/amber/issues/233) Shared location field for uploads and appointments | Medium | Team | Alaa |
-| **P1** | [#232](https://github.com/ViktorJurczenko/amber/issues/232) Shared people picker | Medium / big | Team | Alaa |
+| **P1** | [#233](https://github.com/ViktorJurczenko/amber/issues/233) Shared location field for uploads and appointments | Medium | UX testing | Alaa |
+| **P1** | [#232](https://github.com/ViktorJurczenko/amber/issues/232) Shared people picker | Medium / big | UX testing | Alaa |
 
 </details>
 
