@@ -49,17 +49,15 @@ The bug fixes and UX tasks closed this sprint, all under [#241](https://github.c
 
 | | Task | Who |
 |:---:|---|---|
-| **P0** | [#242](https://github.com/ViktorJurczenko/amber/issues/242) Warn about unsent photos on sign-out | MeiliV |
-| **P0** | [#250](https://github.com/ViktorJurczenko/amber/issues/250) Centre all titles and block landscape | feiyang2521 |
-| **P0** | [#251](https://github.com/ViktorJurczenko/amber/issues/251) Amber’s offline message instead of Google’s error screen | Alaabrine |
-| **P0** | [#243](https://github.com/ViktorJurczenko/amber/issues/243) Navigation based directly on Firebase | |
-| **P0** | [#248](https://github.com/ViktorJurczenko/amber/issues/248) Say what Amber is for | |
-| **P0** | [#249](https://github.com/ViktorJurczenko/amber/issues/249) Terms of Service and Privacy Policy | |
-| **P0** | [#252](https://github.com/ViktorJurczenko/amber/issues/252) Zoom on See Picture | |
-| **P0** | [#253](https://github.com/ViktorJurczenko/amber/issues/253) Remove commented-out code | |
-| **P2** | [#262](https://github.com/ViktorJurczenko/amber/issues/262) Cache the Robolectric jars so the CI unit tests stop failing | |
-
-Closed without a fix: [#51](https://github.com/ViktorJurczenko/amber/issues/51) See and edit the memories the caregiver added (closed as not planned on 3 December).
+| **P0** | [#242](https://github.com/ViktorJurczenko/amber/issues/242) Warn about unsent photos on sign-out | Meili |
+| **P0** | [#250](https://github.com/ViktorJurczenko/amber/issues/250) Centre all titles and block landscape | Mary |
+| **P0** | [#251](https://github.com/ViktorJurczenko/amber/issues/251) Amber’s offline message instead of Google’s error screen | Alaa |
+| **P0** | [#243](https://github.com/ViktorJurczenko/amber/issues/243) Navigation based directly on Firebase |Camille |
+| **P0** | [#248](https://github.com/ViktorJurczenko/amber/issues/248) Say what Amber is for |Neha |
+| **P0** | [#249](https://github.com/ViktorJurczenko/amber/issues/249) Terms of Service and Privacy Policy |Neha|
+| **P0** | [#252](https://github.com/ViktorJurczenko/amber/issues/252) Zoom on See Picture |Neha |
+| **P0** | [#253](https://github.com/ViktorJurczenko/amber/issues/253) Remove commented-out code |Lou-Anne |
+| **P2** | [#262](https://github.com/ViktorJurczenko/amber/issues/262) Cache the Robolectric jars so the CI unit tests stop failing |Viktor|
 
 ---
 
