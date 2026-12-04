@@ -1,104 +1,144 @@
-# UX Testing Report — 3 December
+# UX Testing Report — 4 December
 
 > [!NOTE]
-> **Scope:** what we did with the [M2 report](https://github.com/ViktorJurczenko/amber/wiki/UX-Testing-Report/7eeb3e32f516bd899f4ba2a19f88adb514fe13cc) since 12 November, the new issues from UX testing at the end of November, and the coach feedback on M2. Everything here is tracked under [#53 Take UX Testing into account](https://github.com/ViktorJurczenko/amber/issues/53) on the Scrum Board.<br>
-> **Last updated:** 3 December 2026
+> **Scope:** what we did with the [M2 report](https://github.com/ViktorJurczenko/amber/wiki/UX-Testing-Report/7eeb3e32f516bd899f4ba2a19f88adb514fe13cc) since 12 November, the issues from UX testing at the end of November, the coach feedback on M2, and the plan for Sprint 9 (from 5 December). UX tasks are tracked under [#53 Take UX Testing into account](https://github.com/ViktorJurczenko/amber/issues/53) on the Scrum Board.<br>
+> **Last updated:** 4 December 2026
 
 ## At a glance
 
-**23 open tasks** for #53 on the Scrum Board: 9 from UX testing, 8 from the coaches’ M2 feedback, 2 from PR reviews and 4 other follow-ups. They are all in Sprint 8 or 9.
+**Sprint 8 is closed.** 9 bug fixes from the coaches’ M2 feedback are done, including all the P0 ones that were in progress (sign-out warning, centred titles, offline message).
+
+**Sprint 9 has 42 tasks:** 7 bug fixes, 27 features and 8 refactors. 32 of them are P0.
 
 > [!IMPORTANT]
-> **Fix first:** the P0 tasks. They leave people stuck or hide memories.
+> **Fix first:** the P0 bugs. They leave people stuck or show the wrong thing.
 >
-> 1. A caregiver without a circle is stuck on an empty Home ([#247](https://github.com/ViktorJurczenko/amber/issues/247)).
-> 2. Family members can’t see or fix what they uploaded ([#51](https://github.com/ViktorJurczenko/amber/issues/51)).
-> 3. Texts don’t show on a person’s page ([#305](https://github.com/ViktorJurczenko/amber/issues/305)).
-> 4. The Create invitation screen doesn’t say which circle the code is for ([#268](https://github.com/ViktorJurczenko/amber/issues/268)).
-> 5. Signing in offline sends people to Google’s error screen ([#251](https://github.com/ViktorJurczenko/amber/issues/251)).
+> 1. The add-person popup on Upload Audio can't be used: its Add button is never enabled ([#306](https://github.com/ViktorJurczenko/amber/issues/306)).
+> 2. Upload Text doesn't handle related people and the location right ([#267](https://github.com/ViktorJurczenko/amber/issues/267)).
+> 3. Caregivers can open the person page, which was only built for the patient ([#341](https://github.com/ViktorJurczenko/amber/issues/341)).
+> 4. Screens show text while loading that changes once they're loaded ([#342](https://github.com/ViktorJurczenko/amber/issues/342)).
+> 5. Caregiver Home reloads every time you open it ([#343](https://github.com/ViktorJurczenko/amber/issues/343)).
+> 6. Audio gets stuck or keeps playing after you leave the screen ([#263](https://github.com/ViktorJurczenko/amber/issues/263)).
 
-| | UX testing | Coaches (M2) | PR reviews | Other |
-|---|:---:|:---:|:---:|:---:|
-| **P0** · blocking or missing feature | 2 | 6 | — | — |
-| **P1** · confusing flow | 6 | 2 | 1 | 2 |
-| **P2** · polish | 1 | — | 1 | 2 |
-
-Since 12 November, **6 issues from the M2 report are fixed**, 2 no longer apply and the P0 sign-out warning is in review.
+| | Bug fixes | Features | Refactors |
+|---|:---:|:---:|:---:|
+| **P0** | 7 | 20 | 5 |
+| **P1** | — | 4 | 3 |
+| **P2** | — | 3 | — |
 
 ---
 
 ## Fixed since the M2 report
 
-| Issue from the M2 report | Now | PR |
+| Issue | Now | PR |
 |---|---|---|
 | Pictures can’t be zoomed | **Fixed.** Tap a picture to open it full screen and zoom. | #279 |
 | Nothing on sign-in says what Amber is for; the terms line led nowhere | **Fixed.** Sign-in explains the app and links the Terms of Service and Privacy Policy. | #280 |
-| “See Texts” does nothing | **Fixed.** Texts can be uploaded and read. | #5, #222, #230 |
+| “See Texts” does nothing | **Fixed.** Texts can be uploaded and read. | #5, #222, #230, #274, #275 |
 | After pressing Back, a new role or name is silently ignored | **Fixed.** The form loads the saved profile and updates it. | #26 |
 | The invite code can’t be copied | **Fixed.** It can be copied. | #2 |
 | Create profile: name not pre-filled | **Fixed.** It’s filled from the saved profile. | #26 |
+| Signing out doesn’t warn about unsent photos (P0) | **Fixed.** Signing out warns before deleting photos that weren’t sent. | #312 |
+| Titles aligned differently on each screen (coaches, P0) | **Fixed.** All titles are centred with the shared top bar. | #273, #300 |
+| Signing in offline sends people to Google’s error screen (coaches, P0) | **Fixed.** Amber shows its own offline message. | #324 |
 | Landscape: one field fits on the upload form (N26); the patient’s photo is cropped | **No longer applies.** The app is locked to portrait. | #300 |
-| Signing out doesn’t warn about unsent photos (P0) | **In review.** | #312 |
+
+## Done on the Scrum Board (Sprint 8)
+
+The bug fixes and UX tasks closed this sprint, all under [#241](https://github.com/ViktorJurczenko/amber/issues/241) Bug fixes from coaches M2:
+
+| | Task | Who |
+|:---:|---|---|
+| **P0** | [#242](https://github.com/ViktorJurczenko/amber/issues/242) Warn about unsent photos on sign-out | MeiliV |
+| **P0** | [#250](https://github.com/ViktorJurczenko/amber/issues/250) Centre all titles and block landscape | feiyang2521 |
+| **P0** | [#251](https://github.com/ViktorJurczenko/amber/issues/251) Amber’s offline message instead of Google’s error screen | Alaabrine |
+| **P0** | [#243](https://github.com/ViktorJurczenko/amber/issues/243) Navigation based directly on Firebase | |
+| **P0** | [#248](https://github.com/ViktorJurczenko/amber/issues/248) Say what Amber is for | |
+| **P0** | [#249](https://github.com/ViktorJurczenko/amber/issues/249) Terms of Service and Privacy Policy | |
+| **P0** | [#252](https://github.com/ViktorJurczenko/amber/issues/252) Zoom on See Picture | |
+| **P0** | [#253](https://github.com/ViktorJurczenko/amber/issues/253) Remove commented-out code | |
+| **P2** | [#262](https://github.com/ViktorJurczenko/amber/issues/262) Cache the Robolectric jars so the CI unit tests stop failing | |
+
+Closed without a fix: [#51](https://github.com/ViktorJurczenko/amber/issues/51) See and edit the memories the caregiver added (closed as not planned on 3 December).
 
 ---
 
-## Open tasks
+## Sprint 9 plan (from 5 December)
 
-Click a group to open its list.
+Click a group to open its list. Sizes go from really small to enormous. “Who” is left empty when nobody has taken the task yet.
 
 <details>
-<summary><b>From UX testing</b> — 9 tasks · 2 P0</summary>
+<summary><b>Bug fixes</b> — 7 tasks · all P0</summary>
 
-| | Task | What it fixes | Status |
-|:---:|---|---|---|
-| **P0** | [#51](https://github.com/ViktorJurczenko/amber/issues/51) See and edit the memories the caregiver added | After uploading, family members never see a memory again: they can’t check it arrived, fix a wrong date or person, or remove it. A memory the patient hid shows with a red border and “Hidden by …”. | Product Backlog |
-| **P0** | [#305](https://github.com/ViktorJurczenko/amber/issues/305) Show texts on a person’s page | A person’s page shows their pictures and audios but not their texts. | Sprint Backlog |
-| **P1** | [#52](https://github.com/ViktorJurczenko/amber/issues/52) Show the chosen picture on Upload Picture | Only “Picture selected” shows, with no preview of the photo. | Sprint Backlog |
-| **P1** | [#298](https://github.com/ViktorJurczenko/amber/issues/298) Make the location field clearer | “Another place” wasn’t understood as an address field, and the places found pushed the form down or went off screen. Applies to all three upload screens. | Sprint Backlog |
-| **P1** | [#299](https://github.com/ViktorJurczenko/amber/issues/299) Say what the calendar is for on Home | The calendar sits under the greeting with no title, and testers weren’t sure what it showed. Adds “Your appointments”. | Sprint Backlog |
-| **P1** | [#306](https://github.com/ViktorJurczenko/amber/issues/306) Fix the add-person popup on Upload Audio | The Add button stays greyed out after filling in the names. | Sprint Backlog |
-| **P1** | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Show a place’s name instead of its address | Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” (M2 report). | Sprint Backlog |
-| **P1** | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Say which circle you joined | After redeeming a code, Home opens without saying which circle you joined (M2 report). | Sprint Backlog |
-| **P2** | [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future | The year stops at this year, but a later month or day this year can still be picked (M2 report). | Sprint Backlog |
+| | Task | Size | From | Who |
+|:---:|---|:---:|---|---|
+| **P0** | [#306](https://github.com/ViktorJurczenko/amber/issues/306) Upload Audio: the Add button in the add-person popup is never enabled | Really small | UX testing | Lou-Anne |
+| **P0** | [#267](https://github.com/ViktorJurczenko/amber/issues/267) Upload Text: fix related people and location | Medium | Team | Mary |
+| **P0** | [#341](https://github.com/ViktorJurczenko/amber/issues/341) Person page is patient-only but caregivers can open it: send caregivers through the patient navigation | Medium | Team | Camille |
+| **P0** | [#342](https://github.com/ViktorJurczenko/amber/issues/342) Screens show text while loading that changes once loaded (e.g. the person page title) | Medium | Team | Camille |
+| **P0** | [#343](https://github.com/ViktorJurczenko/amber/issues/343) Caregiver Home reloads every time you open it | Medium | Team | — |
+| **P0** | [#263](https://github.com/ViktorJurczenko/amber/issues/263) Audio gets stuck or keeps playing after you leave the screen | Medium | PR review | — |
+| **P0** | [#328](https://github.com/ViktorJurczenko/amber/issues/328) Onboarding profile photo fix (Viktor's comment) | ? | PR review | — |
 
 </details>
 
 <details>
-<summary><b>From the coaches (M2)</b> — 8 tasks · 6 P0</summary>
+<summary><b>Features · P0</b> — 20 tasks</summary>
 
-| | Task | What it fixes | Status |
-|:---:|---|---|---|
-| **P0** | [#247](https://github.com/ViktorJurczenko/amber/issues/247) Next steps on the caregiver Home with no circle | A caregiver without a circle (or whose circle was deleted) stays on an empty Home. Shows “You’re not in a care circle yet” with Create and Join. | Sprint Backlog |
-| **P0** | [#268](https://github.com/ViktorJurczenko/amber/issues/268) Refactor the Create invitation screen | Old-looking screen, the old codes board, and nothing says which circle the code is for. | Sprint Backlog |
-| **P0** | [#242](https://github.com/ViktorJurczenko/amber/issues/242) Warn about unsent photos on sign-out | Signing out deletes photos that weren’t sent, with no warning. | In Development · MeiliV · #312 |
-| **P0** | [#250](https://github.com/ViktorJurczenko/amber/issues/250) Center all titles and block landscape | Titles are aligned differently across screens, and landscape broke several layouts. | In Review · feiyang2521 · #300 merged |
-| **P0** | [#251](https://github.com/ViktorJurczenko/amber/issues/251) Amber’s offline message instead of Google’s error screen | Signing in offline fails with no message (M2 report N6). Also adds an offline message to account deletion. | Sprint Backlog · Alaabrine |
-| **P0** | [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer | The same Firebase error doesn’t always give the same message on every screen. | In Development · ViktorJurczenko |
-| **P1** | [#260](https://github.com/ViktorJurczenko/amber/issues/260) Camera permission popup | The camera is opened without asking for permission, and there’s no message when it’s refused. | Sprint Backlog |
-| **P1** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Show errors on screen instead of toasts | Errors are 2-second toasts and easy to miss (M2 report N13). Replaces the 20 toasts with one shared message. | Sprint Backlog |
-
-Already done from the coaches’ list: zoom on pictures (#252), what Amber is for and the terms on sign-in (#248, #249), navigation based on Firebase (#243), removing commented-out code (#253) and fixing the CI unit tests (#262).
+| | Task | Size | From | Who |
+|:---:|---|:---:|---|---|
+| **P0** | [#329](https://github.com/ViktorJurczenko/amber/issues/329) Change the information text on Saved places | Really small | Team | — |
+| **P0** | [#330](https://github.com/ViktorJurczenko/amber/issues/330) Go somewhere: move the memories to the bottom | Medium | Team | — |
+| **P0** | [#331](https://github.com/ViktorJurczenko/amber/issues/331) Rename “patient / caregiver / care circle” into less medical words (Alzheimer Vaud) | Small | Alzheimer Vaud | — |
+| **P0** | [#305](https://github.com/ViktorJurczenko/amber/issues/305) Show texts on a person's page (call the display-text story) | Really small / small | UX testing | Mary |
+| **P0** | [#332](https://github.com/ViktorJurczenko/amber/issues/332) Related-person buttons: long names wrap onto several lines | Really small / small | Team | Camille |
+| **P0** | [#333](https://github.com/ViktorJurczenko/amber/issues/333) Add a picture in the add-person popup | Big | Team | Alaa |
+| **P0** | [#282](https://github.com/ViktorJurczenko/amber/issues/282) Calendar popup: a day's appointments | 2 medium + 1 small | Team | Lou-Anne |
+| **P0** | [#334](https://github.com/ViktorJurczenko/amber/issues/334) Calendar: show today in another colour or in bold | Small | UX testing | — |
+| **P0** | [#60](https://github.com/ViktorJurczenko/amber/issues/60) End-to-end test: memories on the patient's map | Enormous | Team | — |
+| **P0** | [#35](https://github.com/ViktorJurczenko/amber/issues/35) End-to-end test: uploading audio through data/media | Medium | Team | — |
+| **P0** | [#247](https://github.com/ViktorJurczenko/amber/issues/247) Caregiver Home with no circle: show the next steps | Really small | Coaches (M2) | — |
+| **P0** | [#260](https://github.com/ViktorJurczenko/amber/issues/260) Camera permission popup | Enormous | Coaches (M2) | — |
+| **P0** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Errors on screen instead of 2-second toasts: one shared helper that shows a popup | Big | Coaches (M2) | — |
+| **P0** | [#52](https://github.com/ViktorJurczenko/amber/issues/52) Upload Picture: show the chosen picture | Medium | UX testing | — |
+| **P0** | [#321](https://github.com/ViktorJurczenko/amber/issues/321) Patient-sized popup for adding an appointment (1 of 3 parts done) | 3 small | Team | Lou-Anne (maybe) |
+| **P0** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Medium | Team | — |
+| **P0** | [#313](https://github.com/ViktorJurczenko/amber/issues/313) Create profile: remove the picture you just chose (frontend, needs #333) | Small | Team | — |
+| **P0** | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” instead of “EPFL” | Medium | UX testing | Neha |
+| **P0** | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Caregiver Home says which circle you're in, and switches to the new circle after joining one | Small | UX testing | — |
+| **P0** | [#287](https://github.com/ViktorJurczenko/amber/issues/287) Repeat an appointment (frontend) | Enormous | Team | — |
 
 </details>
 
 <details>
-<summary><b>From PR reviews</b> — 2 tasks</summary>
+<summary><b>Features · P1 and P2</b> — 7 tasks</summary>
 
-| | Task | What it fixes | Status |
-|:---:|---|---|---|
-| **P1** | [#263](https://github.com/ViktorJurczenko/amber/issues/263) Audio stuck or playing after leaving the screen | A card stays on Loading after a cancelled download, and removing one audio can cancel another’s download (M2 report N9). | Sprint Backlog |
-| **P2** | [#257](https://github.com/ViktorJurczenko/amber/issues/257) “Saved” message after saving an appointment | Nothing confirms the appointment was saved. | Sprint Backlog |
+| | Task | Size | From | Who |
+|:---:|---|:---:|---|---|
+| **P1** | [#336](https://github.com/ViktorJurczenko/amber/issues/336) Popups: keep the header (close button and title) visible when scrolling | Small | Team | — |
+| **P1** | [#299](https://github.com/ViktorJurczenko/amber/issues/299) Home: “Your appointments” above the calendar, and an explanation under it (orange circle, how it works; see Figma) | Small | UX testing | — |
+| **P1** | [#337](https://github.com/ViktorJurczenko/amber/issues/337) UI conventions: add the rules for centring titles | Really small | Team | — |
+| **P1** | [#338](https://github.com/ViktorJurczenko/amber/issues/338) Show a pin when the patient looks up a place | Small | Team | Meili (maybe) |
+| **P2** | [#257](https://github.com/ViktorJurczenko/amber/issues/257) “Saved” message after saving an appointment | Small | PR review | — |
+| **P2** | [#339](https://github.com/ViktorJurczenko/amber/issues/339) Upload: pick the place by tapping on the map | Big | Team | — |
+| **P2** | [#340](https://github.com/ViktorJurczenko/amber/issues/340) A deleted caregiver account becomes a Person, so media that mention them keep the link | Big / enormous | Team | — |
 
 </details>
 
 <details>
-<summary><b>Other follow-ups</b> — 4 tasks</summary>
+<summary><b>Refactors</b> — 8 tasks · 5 P0</summary>
 
-| | Task | What it fixes | Status |
-|:---:|---|---|---|
-| **P1** | [#267](https://github.com/ViktorJurczenko/amber/issues/267) Upload Text: related people and location | Circle members don’t show as chips, and choosing a place doesn’t fill in the full address. | Sprint Backlog · feiyang2521 |
-| **P2** | [#297](https://github.com/ViktorJurczenko/amber/issues/297) Refactor the caregiver Parameters screen | Six buttons in one list plus an explanation at the bottom; testers found it hard to scan and missed the text. | Sprint Backlog |
-| **P1** | [#313](https://github.com/ViktorJurczenko/amber/issues/313) Change or remove a photo for anyone in the circle | A profile photo can only be set once, at onboarding. | Sprint Backlog |
-| **P2** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Needed for #313. | Sprint Backlog |
+| | Task | Size | From | Who |
+|:---:|---|:---:|---|---|
+| **P0** | [#268](https://github.com/ViktorJurczenko/amber/issues/268) Refactor the Create invitation screen (Figma first) | Big | Coaches (M2) | — |
+| **P0** | [#335](https://github.com/ViktorJurczenko/amber/issues/335) Amber shouldn't be presented as a person: remove it from Guidance and check other places | Really small | Team | — |
+| **P0** | [#344](https://github.com/ViktorJurczenko/amber/issues/344) Media card: add space between Show more / Show less and the place | Really small | UX testing | — |
+| **P0** | [#345](https://github.com/ViktorJurczenko/amber/issues/345) In French, “Annuler” reads oddly where nothing is being cancelled; use “Retour” there | Really small / small | UX testing | — |
+| **P0** | [#297](https://github.com/ViktorJurczenko/amber/issues/297) Refactor the caregiver Parameters screen (Figma “IDEA - PARAMETER CAREGIVER”) | Medium | UX testing | — |
+| **P1** | [#298](https://github.com/ViktorJurczenko/amber/issues/298) Upload Picture: places listed under the field, and “Enter an address” instead of “Another place” | Small / medium | UX testing | — |
+| **P1** | [#233](https://github.com/ViktorJurczenko/amber/issues/233) Shared location field for uploads and appointments | Medium | Team | — |
+| **P1** | [#232](https://github.com/ViktorJurczenko/amber/issues/232) Shared people picker | Medium / big | Team | — |
 
 </details>
+
+Still on the Sprint Backlog but not in this plan: [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer (ViktorJurczenko) and [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future.
