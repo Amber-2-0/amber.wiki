@@ -62,7 +62,12 @@ Each circle stores its files in its own Cloud Storage bucket.
 3. Until then `storageBucket` is empty, and `CareCircle.hasStorageBucket` is false. No file can be stored or read yet. The app must handle this short wait.
 4. The app opens a circle's bucket with `CircleStorageProvider.forCircle(circle)`.
 
-Files live at `careCircles/{circleId}/media/{file}` (media) and `careCircles/{circleId}/people/{personId}/{file}` (profile photos). The Storage rules allow JPEG, PNG and M4A files up to 25 MB, for members of the circle whose bucket it is.
+Files live at `careCircles/{circleId}/media/{file}` (media) and `careCircles/{circleId}/people/{personId}/{file}` (profile photos). Only members of the circle whose bucket it is can read or add files. The Storage rules (`functions/storage.rules`) check more than that:
+
+- Media files are JPEG, PNG or M4A, up to 25 MB. Profile photos are JPEG only, up to 2 MB. A profile photo is never overwritten: a new photo gets a new path, since caches key files by path.
+- A profile photo can be added for oneself or for a person of `CareCircle.people`. Circle and person ids must not contain `_`, which `MediaFileCache` uses in its file names.
+- Each file carries an `authorId` metadata that must be the uploader. A member can only replace or delete their own files. A caregiver can delete any file of the circle.
+- No file can be added once the user's account deletion has started (see below).
 
 Things to know:
 
@@ -87,7 +92,7 @@ A media is a picture, an audio memo or a text. It has two parts:
 
 The outbox entry goes from `WAITING` to `SENDING`, and is removed once the media is in Firebase. ViewModels see the unsent media through `MediaRepository.observeOutbox`.
 
-**Reading.** `MediaFileCache` keeps downloaded files on the phone, so media already seen can be shown offline. It deletes the least recently used files past its size limit.
+**Reading.** `MediaFileCache` keeps downloaded files on the phone, so media already seen can be shown offline. It deletes the least recently used files past its size limit (500 MiB).
 
 ## Text in the UI
 
@@ -108,7 +113,7 @@ Some rules tests use the same inputs as the app's validation tests, so both side
 
 Deleting an account is done by the `deleteAccount` Cloud Function. It needs a recent sign-in. The function is written so that each step can run again, and the app simply retries after a failure.
 
-In short, it first marks the profile, so no invitation can be redeemed during the deletion. It deletes the user's invitations. In each circle, it deletes the user's media, files, stories and appointments, and removes the user from what others made. It deletes a circle and its bucket when the user was its last member. Finally it deletes the profile and the Auth account. The full order is in the KDoc of `deleteAccount` in `functions/src/deleteAccount.js`.
+In short, it first marks the profile (`deletionRequested`), so no invitation can be redeemed during the deletion. The Storage rules read the same mark, so the user can't add files that the deletion would miss. It deletes the user's invitations. In each circle, it deletes the user's media, files, stories and appointments, and removes the user from what others made. It deletes a circle and its bucket when the user was its last member. Finally it deletes the profile and the Auth account. The full order is in the KDoc of `deleteAccount` in `functions/src/deleteAccount.js`. The steps for each circle (media, stories, appointments) are in `functions/src/circleCleanup.js`. If the user was the circle's patient, all its appointments are deleted, since they belong to that patient's schedule.
 
 On the phone, `FirebaseAccountDeletionRepository` saves a marker before calling the function, in case the app dies before the answer. On success, it clears the local data and restarts the app.
 
@@ -118,8 +123,41 @@ Reminders are local notifications. No server sends them.
 
 - The phone has a single `AlarmManager` timer (`ReminderTimer`). When it goes off, `AppointmentReminderReceiver` runs `AppointmentReminderCheck`.
 - The check reads the appointments of every circle of the user, shows the reminders due since the last check, and sets the timer again: for the next reminder, or for 6 hours later.
-- The check also runs after the phone restarts, after an app update, and after each appointment saved on the phone (`ReminderCheckingAppointmentRepository`).
+- The check also runs when the app opens, after the phone restarts, after an app update, and after each appointment saved on the phone (`ReminderCheckingAppointmentRepository`).
 
 ## Guidance and walking routes
 
-The patient can be guided on foot to a destination: an appointment's place, a saved place, the place of a memory, or a search result (`Destination`). The route comes from the `getWalkingRoute` Cloud Function, which calls the Google Routes API. The API key stays on the server. The function limits how many routes each user can ask for per day, since each call is billed. The app keeps the last route on the phone (`RouteFile`), so guidance still works when the function can't be reached.
+The patient can be guided on foot to a destination: an appointment's place, a saved place, the place of a memory, or a search result (`Destination`). The route comes from the `getWalkingRoute` Cloud Function, which calls the Google Routes API. The API key stays on the server. The function limits how many routes each user can ask for per day (`DAILY_ROUTE_LIMIT`, 50), since each call is billed. Past it, or when no route exists, the app gets a `details.reason` (`DAILY_LIMIT`, `NO_ROUTE`). The app keeps the last route on the phone (`RouteFile`), so guidance still works when the function can't be reached.
+
+The list of destinations comes from `destinations()` in `Destination.kt`: the next appointment first, then the saved places by name, then at most 5 places of memories, newest first. A destination too close to an earlier one is left out, except saved places, which the caregiver added on purpose.
+
+## Places, the map and the phone's position
+
+- **A media's place** is always a real point. `PlaceSearchRepository` finds places from what the caregiver types (with Android's Geocoder), so there is no free-form name like "Grandma's house".
+- **The memories map** (`ui/map/`) is the same screen for the patient and the caregiver. Its pins come from `MediaLocationRepository`. For the patient, `ApprovedMediaLocationRepository` takes them from the same live list as the galleries, so it adds no query and works offline.
+- **The phone's position** comes from `LocationUpdatesRepository`. It stays on the phone and is never stored or uploaded. `AddressLookupRepository` names the place at a point, so the patient reads a street instead of a dot.
+
+## Stories
+
+A story groups existing media, at `careCircles/{circleId}/stories/{storyId}` (`Story`). It holds only media ids, never copies. Adding or removing a media changes only those ids, so two members editing at once don't overwrite each other. Ids of deleted media are skipped when reading.
+
+For now stories exist in the model, the Firestore rules and account deletion. No screen creates them yet. `TextStory.kt` in `ui/media/` is unrelated: it shows a text media.
+
+## Signing in, onboarding and signing out
+
+1. **Terms.** Before signing in, the user must accept the Terms of Service and Privacy Policy. `TermsConsentRepository` remembers it on the phone, with a version number. Raise the version when the terms change, so everyone is asked again.
+2. **Where the app opens.** `RoleLoadingViewModel` reads the profile and picks the screen: onboarding without a profile; without a circle, the choice to create or join one (caregiver) or the code entry (patient); else the caregiver's or the patient's home. If the account no longer exists on the server, it clears the phone.
+3. **Onboarding** (`ui/onboarding/`): create a profile, then a caregiver creates a circle (`OnboardingRepository`) or joins one with a code, and a patient joins with a code (see [Invitations](#invitations)).
+4. **Signing out** goes through `SessionRepository`. It clears the phone first (media files, decoded pictures, temporary uploads, reminders), and ends the session only after. A failed clear leaves the user signed in, so they can try again.
+
+## Being offline
+
+- `ConnectivityMonitor` says whether the phone seems online. It is a hint for the UI (an offline banner, an action that only works online), never a guarantee: calls must still handle their errors. Sending media doesn't use it, as WorkManager already waits for a connection.
+- Live lists use `observeSnapshots` and `observeDocuments` in `data/FirestoreFlows.kt` rather than Firestore's `snapshots()`. When Firebase refuses (for example, after the user left the circle), the flow ends with the error, so the ViewModel sees it. `Synced` wraps an item with whether the server has it yet, for example an appointment added offline.
+
+## Small helpers worth knowing
+
+- `runEveryStep` (`data/RunEveryStep.kt`) runs every step even after one fails, then throws the first failure. Use it for cleanups, where one failed step mustn't skip the others.
+- `isValidDocumentId` (`data/FirestoreIds.kt`) refuses ids with a `/`, which would point to another document.
+- `AmberWorkerFactory` creates every WorkManager job of the app. A new worker must be added there through its feature's factory, or WorkManager can't build it.
+- In the Cloud Functions, `batches.js` writes and deletes in batches, in order. A failure stops at that batch, and the earlier ones stay written.
