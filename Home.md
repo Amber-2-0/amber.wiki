@@ -5,6 +5,18 @@
 
 ---
 
+## New to the project?
+
+Read these pages in this order:
+
+1. This page: setup, naming, PR rules and agent rules.
+2. [Agentic Workflow](Agentic-Workflow): how we build, test and review a feature with agents.
+3. [How the Code Works](How-the-Code-Works): where things live, and the parts of the code that are hard to follow.
+4. [Testing and CI](Testing-and-CI): how to run each kind of test, and what CI checks.
+5. [UI Conventions](UI-Conventions): the rules for screens, theme and text.
+
+---
+
 ## Local Firebase Configuration
 
 To run and test Amber with Firebase services, each developer needs the Amber Firebase configuration file.
@@ -28,7 +40,7 @@ To run and test Amber with Firebase services, each developer needs the Amber Fir
 - **Branch Naming:** Follow the [ToolsMint "Git Branch Naming Conventions" guide](https://www.toolsmint.com/learn/git-branch-naming-conventions).
 - **Commit Messages:** Follow the [SWENT "CommitMessages" convention](https://github.com/swent-epfl/public/blob/main/bootcamp/docs/CommitMessages.md).
 - **Pull Request (PR) Rules:**
-  - Follow our standard [GitMore Pull Request Template](https://gitmore.io/blog/pull-request-template).
+  - Follow our standard [GitMore Pull Request Template](https://gitmore.io/blog/pull-request-template). Every PR fills in [our PR template](#default-pull-request-template), as `AGENTS.md` requires.
   - **Comprehensive Description:** Write a thorough summary of the feature or fix. Avoid brief or single-line descriptions; explain what was changed, why, and how to verify it.
   - **Visual Media Requirements:**
     - Attach a **screenshot** of the relevant screen(s).
@@ -47,51 +59,31 @@ To run and test Amber with Firebase services, each developer needs the Amber Fir
 
 - Acknowledge the AI when it writes code.
 - **Co-authored Agent Formatting:**
-  - **In Files:** Include an explicit header comment acknowledging the agent's contribution (e.g., ` /** Co-authored-by: Agent-Name <agent@domain.com> */`  ).
+  - **In Files:** Put the credit lines from [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md#crediting) at the top of each file, one `//` per line:
+    ```kotlin
+    // Written by [author], with assistance from [AI agent, if any]
+    // Modified by [author], with assistance from [AI agent, if any]
+    ```
+    The author of a new file adds a `Written by` line. Each developer who changes an existing file adds a `Modified by` line under the existing ones.
   - **In Commits & PRs:** Add `Co-authored-by: Agent-Name <agent@domain.com>` at the end of commit messages and PR descriptions.
-- The developer orchestrates separate sessions: a **coding** session, then a **testing** session, then a **review** session in a fresh session. Agents never invoke other agents.
-- The developer feeds the reviewer's issues back into new coding/testing sessions until all issues are resolved.
+- The developer orchestrates the sessions: a **coding and testing** session first, then a **review** in a fresh session. Agents never invoke other agents.
+- The developer feeds the reviewer's issues back into the coding and testing session until all issues are resolved.
 - The coding and testing agents work **directly on the developer's feature branch** (`feature/[feature-name]`) in the developer's own checkout. Separate `agent/` branches or worktrees are only used if the developer asks for them.
 - Agents never switch branches, commit or push unless the developer asks.
 - The review agent may open the PR on `main` when authorized, but never approves or merges it; the developer makes the final decision.
 
-> For how each team member works with agents day to day, see [Agentic Workflow](Agentic-Workflow).
+### Skills
 
----
+The role instructions for agents are the skills in [`.github/skills/`](https://github.com/Amber-2-0/amber/tree/main/.github/skills). The skill files are the reference; this table only says what each one is for.
 
-### Skill Definitions
+| Skill | Used for |
+|---|---|
+| [`coding`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/coding/SKILL.md) | Writing the feature or the fix. It splits code out when that helps, and uses the existing helpers. It writes no tests. |
+| [`testing`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/testing/SKILL.md) | Writing and running the tests, in the same session as the code. It creates test helpers when needed and reuses existing ones. It changes no production code. |
+| [`review-checklist`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/review-checklist/SKILL.md) | Reviewing the code and the tests in a fresh session. Each point is reported as `OK` or `ISSUE`. |
 
-#### 1. Testing Skill
-
-- Write unit tests for maximum coverage.
-- Every test must actually assert something.
-- Use test doubles (mocks and fakes), especially for infrastructure links (e.g., fake a repository). **Tests NEVER hit the network.**
-- UI tests use test tags to assert that elements are displayed, locked, etc., not specific inputs.
-- Never look for English text in a test: find UI text by test tag or `context.getString(R.string.key)`, and have ViewModel tests compare the resource key or the `UiText`, not the English text.
-
-#### 2. Coding Skill
-
-- Read `AGENTS.md` and inspect the relevant implementation before making changes.
-- Work directly on the developer's current feature branch; do not switch branches, commit or push unless the developer asks.
-- Follow MVVM: composables render UI, ViewModels own UI state and events, and repositories/data sources handle Firebase and other external services.
-- **ViewModels must NEVER import Firebase.**
-- **Never hardcode user-visible text in Kotlin.** Put it in `strings.xml` with its French version in `values-fr/strings.xml`, and have ViewModels expose a `@StringRes` or a `UiText` (see [UI conventions › Text and translation](https://github.com/Amber-Swent/amber/wiki/UI-convention#text-and-translation)).
-- Keep changes focused, preserve contributor/agent acknowledgements, and update directly related documentation.
-- Do not write tests or review the implementation in the coding session.
-- Return the branch name, changed files, checks actually run, known risks, and a suggested prompt for the test session.
-
-#### 3. Review Skill
-
-- Review the integrated implementation and tests in a fresh session using `AGENTS.md` and the project review checklist.
-- Verify that tests assert meaningful behavior, changes are focused, error handling and edge cases are covered, and MVVM is respected.
-- Verify that no user-visible text is hardcoded in Kotlin, that every new key has a French version, and that `UiText.Dynamic` never holds app text. Lint catches a missing French key but not text hardcoded in Compose, so check the diff.
-- Verify that changed source files include the required contributor and agent co-authorship acknowledgements.
-- Report every review point as `OK` or `ISSUE`, with concise evidence.
-- Never assume a test or check passed based only on a claim; report missing evidence as an `ISSUE`.
-- Do not approve or merge pull requests; the developer makes the final review and merge decision.
-- Iterate with coding and testing work until all reported issues are resolved.
-
-> For detailed conventions, see [AGENTS.md](https://github.com/Amber-Swent/amber/blob/main/AGENTS.md).
+> For how we use them step by step, and how each team member works with agents, see [Agentic Workflow](Agentic-Workflow).  
+> For the rules every agent follows, see [AGENTS.md](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md). For UI work, agents also read [UI_CONVENTIONS_AGENT.md](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md) (see [UI Conventions › Text and translation](UI-Conventions#text-and-translation)).
 
 ---
 
@@ -106,6 +98,8 @@ We use **Model-View-ViewModel (MVVM)** architecture. The ViewModels **never** im
 It can be looked in further details [here](https://excalidraw.com/#room=fc05d3c287f01c8fcdd8,a8dnL57vePeVSGdtKxBGcw)
 
 > *This is a preliminary draft, which will evolve as our work progresses.*
+
+> For where each part lives in the code, and how the data layer works, see [How the Code Works](How-the-Code-Works).
 
 ---
 
@@ -125,7 +119,7 @@ https://excalidraw.com/#json=e0dD0V-jUD4LUXxJZyHdN,-zehzw29F60Mb7we7sX8IQ
 
 ## Default Pull Request Template
 
-The template lives in [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Amber-Swent/amber/blob/main/.github/PULL_REQUEST_TEMPLATE.md), and GitHub pre-fills every new pull request with it, so there is nothing to copy. It is reproduced below for reference:
+The template lives in [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Amber-2-0/amber/blob/main/.github/PULL_REQUEST_TEMPLATE.md), and GitHub pre-fills every new pull request with it, so there is nothing to copy. It is reproduced below for reference:
 
 ```markdown
 ## Description
@@ -153,3 +147,4 @@ The template lives in [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Am
 <!-- Any backend files that were imported, not written by us nor AI. -->
 
 🤖 Co-authored-by: Agent-Name <agent@domain.com>
+```

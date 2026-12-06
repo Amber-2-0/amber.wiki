@@ -10,6 +10,27 @@ one. The developer drives every step, inspects what it produced and decides what
 happens next. Agents never approve or
 merge a PR.
 
+```mermaid
+flowchart TD
+  branch[1. Create a branch from main] --> code
+  subgraph session1 [Session 1: coding and testing]
+    code[2. Code with the coding skill] --> readCode[You read the code]
+    readCode --> tests[3. Tests with the testing skill]
+    tests --> readTests[You read the tests]
+  end
+  readTests --> review
+  subgraph session2 [Session 2: a fresh session]
+    review[4. Review with the review-checklist skill]
+  end
+  review -->|an ISSUE| code
+  review -->|all OK| self[You review the code yourself]
+  self --> pr[Open the PR with the template]
+  pr --> ci[CI and Sonar run]
+  ci --> teammate[A teammate reviews the PR]
+  teammate -->|changes asked| code
+  teammate -->|approved, checks green| merge[Merge]
+```
+
 ### 1. Create a new branch
 
 - Start from an up-to-date `main`:
@@ -29,8 +50,14 @@ merge a PR.
   ([`.github/skills/coding/SKILL.md`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/coding/SKILL.md)).
 - Make sure the agent reads `AGENTS.md` first: MVVM, no Firebase in ViewModels, no
   hardcoded user-visible text, attribution headers.
+- The code should be modular when that helps: a part that can be reused, tested on
+  its own, or read more easily goes in its own function. One clear, longer function
+  is better than many tiny helpers used once. The agent uses the helpers that
+  already exist before writing new ones, in the UI layer (the `*Utils.kt` files)
+  and in the data layer.
 - Keep the PR size in check: it varies, but it should not go beyond **500–600 lines
-  of production code** (tests and docs not included).
+  of production code** (tests and docs not included). Use these numbers as targets,
+  not quotas.
 - The coding agent does not write tests. It returns a summary, the files it changed,
   its check results and known risks.
 - Read the produced code before moving on.
@@ -43,8 +70,15 @@ merge a PR.
 - The testing agent does not change production code. It adds unit, Robolectric,
   Compose UI and instrumentation tests that assert real behavior, with mocked
   network calls.
-- Target: the tests must give **95% coverage** of the new code, validated by Sonar
-  in CI.
+- It creates test helpers when several tests need the same setup, fixtures or fakes.
+  It reuses the helpers and fakes that already exist when they fit.
+- Target: the tests must give at least **95% coverage** of the new code. For a
+  substantial feature, aim for around **10 unit tests** and **2–3 or more
+  integration or UI tests**. Use these numbers as targets, not quotas.
+- CI sends the coverage report to SonarCloud, and the SonarCloud quality gate checks
+  it. The same gate also asks for at most 3% duplicated lines in new code, an A
+  rating for reliability, security and maintainability, and every security hotspot
+  reviewed.
 - It runs the focused tests and `./gradlew check` and reports the exact commands and
   results. Read the tests with the implementation.
 
@@ -60,6 +94,18 @@ merge a PR.
 - Open the PR with code and tests together, filling in
   [the PR template](https://github.com/Amber-2-0/amber/blob/main/.github/PULL_REQUEST_TEMPLATE.md), including screenshots and a
   navigation video for UI changes.
+
+### 5. Get the PR merged
+
+- `main` is protected. A PR needs one approval, and the `CI` and `End-to-end tests`
+  checks must pass.
+- On a PR, the end-to-end tests only run when the PR has the `e2e` label. Without the
+  label, the check is skipped. They also run every night on `main`. See
+  [Testing and CI](Testing-and-CI).
+- Answer every review comment. Fix the code with the agent, or explain why you
+  don't change it.
+- Once the PR is approved, its author usually merges it. Agents never approve or
+  merge.
 
 ### Working on UI
 
