@@ -243,16 +243,22 @@ everything Claude gives me, at every step.
 
 I run Codex in read-only mode, so I can check every change it proposes and approve
 the code before it goes into my files. I read the code at every step.
+Codex does not modify anything in GitHub; I write commit messages myself.
 
-1. Tell Codex which files to read and to follow `AGENTS.md` and
+1. Tell Codex which files to read and to follow the project's `AGENTS.md` and
    [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
-2. Describe the task to implement.
-3. Ask for the tests.
-4. Ask for the formatting and the documentation.
+2. Codex also follows its own `AGENTS.md` in which I put all the feedback received from coaches and team members.
+3. Describe the task to implement.
+4. Ask for the tests.
+5. Ask for a Jacoco report on the coverage on new code and adapt tests depending on it.
+6. Ask for the formatting and the documentation.
 
 **Reviewing the code**
 
-In a second, fresh chat, ask Codex to review the code.
+1. Read the PR description, the associated issue on the Scrum Board.
+2. Read the code by myself the first time.
+3. Ask Codex to review the code and report any convention that is not followed, any change out of scope, weak or flaky tests or logical issues.
+4. Skim through the comments and add them manually in GitHub.
 
 ### [@feiyang2521](https://github.com/feiyang2521)
 
