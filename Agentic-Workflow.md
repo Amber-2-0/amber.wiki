@@ -235,7 +235,9 @@ everything Claude gives me, at every step.
 2. Give Claude the conventions files.
 3. Ask Claude to list everything that doesn't follow the conventions or should be
    changed.
-4. Add the review comments to the PR.
+4. At the same time look at the changes by myself, looking for other bug that
+   Claude might have missed and if the tasks purpose was completed.
+5. Add the review comments to the PR.
 
 ### [@MeiliV](https://github.com/MeiliV)
 
