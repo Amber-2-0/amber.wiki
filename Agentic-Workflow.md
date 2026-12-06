@@ -1,0 +1,263 @@
+This page describes how the Amber team builds features with AI coding agents.
+The rules agents must follow are in [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md); the role-specific
+instructions are the skills in [`.github/skills/`](https://github.com/Amber-2-0/amber/tree/main/.github/skills). This page explains
+how the team uses them, first as a shared process and then member by member.
+
+## General workflow
+
+Coding and testing happen in the same agent session; the review runs in a fresh
+one. The developer drives every step, inspects what it produced and decides what
+happens next. Agents never approve or
+merge a PR.
+
+### 1. Create a new branch
+
+- Start from an up-to-date `main`:
+  ```bash
+  git checkout main
+  git pull
+  git checkout -b feature/<short-description>
+  ```
+- Use the existing prefixes: `feature/` for new features, `fix/` for bug fixes and
+  `chore/` for maintenance.
+- Agents work directly on this branch in your checkout. They do not create their own
+  branches or worktrees, switch branches, commit or push unless you ask them to.
+
+### 2. Code
+
+- Start a session with the **coding** skill
+  ([`.github/skills/coding/SKILL.md`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/coding/SKILL.md)).
+- Make sure the agent reads `AGENTS.md` first: MVVM, no Firebase in ViewModels, no
+  hardcoded user-visible text, attribution headers.
+- Keep the PR size in check: it varies, but it should not go beyond **500–600 lines
+  of production code** (tests and docs not included).
+- The coding agent does not write tests. It returns a summary, the files it changed,
+  its check results and known risks.
+- Read the produced code before moving on.
+
+### 3. Write tests with the testing agent
+
+- In the **same** session, once you have read the code, ask the agent to write the
+  tests with the **testing** skill
+  ([`.github/skills/testing/SKILL.md`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/testing/SKILL.md)).
+- The testing agent does not change production code. It adds unit, Robolectric,
+  Compose UI and instrumentation tests that assert real behavior, with mocked
+  network calls.
+- Target: the tests must give **95% coverage** of the new code, validated by Sonar
+  in CI.
+- It runs the focused tests and `./gradlew check` and reports the exact commands and
+  results. Read the tests with the implementation.
+
+### 4. Review the work done
+
+- Start a **fresh** session with the **review-checklist** skill
+  ([`.github/skills/review-checklist/SKILL.md`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/review-checklist/SKILL.md)).
+  A fresh session does not share the coding agent's assumptions.
+- The reviewer reports `OK` or `ISSUE` for each checklist point, with evidence.
+  Anything it cannot verify is an `ISSUE`, not a pass.
+- Fix the issues (with the coding or testing agent as needed), then review the code
+  yourself. You are responsible for what gets merged.
+- Open the PR with code and tests together, filling in
+  [the PR template](https://github.com/Amber-2-0/amber/blob/main/.github/PULL_REQUEST_TEMPLATE.md), including screenshots and a
+  navigation video for UI changes.
+
+### Working on UI
+
+When a change touches the UI (Compose screens, components, theme, strings), the agent
+**must read [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md) before writing any
+code**, in addition to `AGENTS.md`. Say so explicitly in the prompt, for example:
+
+> Read `AGENTS.md` and `UI_CONVENTIONS_AGENT.md` before writing any code.
+
+The conventions cover, among other things:
+
+- colors only through `MaterialTheme.colorScheme` roles, never raw `Color(0xFF...)`;
+- typography only through `MaterialTheme.typography`;
+- no magic numbers: constants go in the `Constant.kt` files, widths are relative;
+- the shared button helpers (`CaregiverButton*`, `PatientButton*`) instead of
+  hand-built buttons;
+- all text in `strings.xml` with its French version in `values-fr/strings.xml`.
+
+The agent keeps following this file while it writes the tests, and the review
+session reads it too when the change is UI.
+
+## Team member workflows
+
+Each member's own way of applying the general workflow.
+
+### [@ViktorJurczenko](https://github.com/ViktorJurczenko)
+
+**Planning**
+
+1. Plan the feature with Claude Code in plan mode, then improve the plan by
+   prompting until it is right.
+2. Save the plan to an md file and keep it up to date as the work goes on.
+
+**Implementing a feature**
+
+1. Open the feature branch.
+2. Ask Claude Code to write everything by following the available skills. All code
+   snippets are credited, using the attribution format from `AGENTS.md`.
+3. Ask Claude Code to review the code it produced.
+4. Review the code myself and skim through the tests.
+5. Draft the PR description and read it.
+6. Open the PR.
+
+**Reviewing PRs**
+
+I first read the PR's code myself and write a list of the problems I find. I then ask
+Claude Code to review the PR and give it that list.
+
+The review uses a skill that captures my tone, with a specific checklist and
+instructions. It writes the review to a local draft file. I read and modify the
+drafted response, and only then does Claude Code post it for me.
+
+Checklist, in this order:
+
+- **Correctness:** logic errors, edge cases (empty, null, max size, unicode,
+      timezone), off-by-one, concurrency and races, error handling and resource
+      cleanup, numerical issues (overflow, precision, division by zero, units).
+- **Claims vs. code:** each claim in the PR description is correct, overstated
+      or not verifiable, and no claim takes credit for work that already existed.
+- **Tests (main focus):** every new or changed test is read in full with its
+      helpers and fakes.
+  - Would it fail if the fix were reverted or the rule broken?
+  - Does it exercise the path it is named after?
+  - Could an assertion pass for the wrong reason (a fake replaying the last value,
+    a default that happens to match, an assertion that is always true)?
+  - What is missing: boundaries, failure paths, cases the description claims?
+  - Can tests be grouped (shared helper, two tests about the same rule merged)?
+    Never ask to split tests.
+- **Security:** injection, authorization gaps, secrets, unsafe deserialization,
+      path traversal, permissions in CI workflows.
+- **Performance:** complexity changes, only when they matter at the real sizes
+      involved.
+- **Design and readability:** extracting a helper or pure function, removing
+      duplication, reusing an existing helper, simpler control flow, with a short
+      snippet showing the shape.
+
+Instructions:
+
+- **Verify before claiming:** read the full file at the PR head, run the relevant
+  test classes (never the full suite, which CI runs) and work out the math. Anything
+  I can't verify becomes a question, not a finding.
+- **Be exact:** point to the line and explain what goes wrong and when.
+- **Label each finding:** blocking, suggestion, nit, question or praise.
+- **Main comment:** overall assessment, then the key problems grouped by theme,
+  most important first, with a separate **Tests** section. Praise when
+  something is genuinely good, never forced.
+- **Inline comments:** as many as necessary, one concern each. When there would be
+  around 10 or more, the most important stay inline and the rest become general
+  comments in the main comment, one per pattern with one or two `file:line`
+  examples.
+- **Verdict:** a first review with anything to change is `REQUEST_CHANGES`; only a
+  first review with nothing to change is `APPROVE`. Later rounds are `APPROVE` once
+  everything is addressed, otherwise `COMMENT`.
+- **Don't repeat other reviewers:** read the existing reviews and CI results first.
+- **Acknowledge Claude:** the main comment ends with
+  `_Drafted with the help of Claude Code_`.
+
+### [@nehachak1](https://github.com/nehachak1)
+
+**Implementing a feature**
+
+I follow the general workflow with `AGENTS.md` and the coding, testing and
+review-checklist skills.
+
+On top of that, Claude Code keeps a memory directory so it remembers my rules
+without me repeating them:
+
+- Each file holds one fact: a rule I gave Claude Code. The rules are mostly the
+  coaches' feedback, for example "make sure tests are grouped".
+- `MEMORY.md` is the index, with one line per note. Claude Code loads it at the
+  start of every session in this project.
+- The directory is local to my computer and not shared on the repo.
+
+**Reviewing PRs**
+
+I use Claude Code to draft my review comments.
+
+### [@LaMaier](https://github.com/LaMaier)
+
+**Implementing a feature**
+
+1. Ask Claude Code to read `AGENTS.md` and
+   [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md), then explain the problem
+   and what I want it to do, without the tests.
+2. Read the code it produced. For UI, also check the result in the preview.
+3. If needed, ask for changes to the design, the documentation or the robustness
+   of the code. I read the code again after every change.
+4. Once I am satisfied, ask Claude Code to review all the new code and point out its
+   potential weaknesses. I take all of them into account.
+5. Ask Claude Code to add the tests and read them. If needed, ask for changes.
+6. Open the PR and write the description myself.
+7. Request the review.
+8. Read the review comments. If I find a comment relevant, I apply it myself or ask
+   Claude Code to, depending on the comment. Otherwise, I explain myself why I don't
+   find it relevant.
+9. Go back and forth until the PR is approved.
+
+**Reviewing PRs**
+
+1. Read the PR description.
+2. Give the description to Claude Code and ask it to review the PR: agent
+   conventions, flaky tests, useless or misnamed tests, unused helper functions,
+   etc. This includes checking that the description matches the code and the task
+   on the Scrum board.
+3. In parallel, read the code and skim through the tests myself.
+4. Go through Claude Code's comments and add the relevant ones to the PR review. When
+   needed, ask Claude Code for clarification and the fix it recommends.
+5. Write the general comment.
+6. Once the author has addressed the review, check myself that every comment was
+   taken into account, then ask Claude Code to review again.
+
+### [@camomille299](https://github.com/camomille299)
+
+I work with Claude in a chat, copying the files into the conversation. I read
+everything Claude gives me, at every step.
+
+**Implementing a feature**
+
+1. Copy all the files connected to the task: those I want to modify and those
+   similar to what I want to build.
+2. Copy the files that give the conventions to the agent.
+3. Give all of this to Claude and tell it what I want to do: a feature, a refactor
+   or a bug fix.
+4. Give Claude the test classes related to these files.
+   - If they don't exist yet, I ask it to create them.
+   - If they exist, I ask what I have to add or modify. When there are many
+     changes, I ask for the complete file so I can copy it. When there are only a
+     few, I make them myself.
+
+**Reviewing PRs**
+
+1. Copy the PR description and all the modified code and give them to Claude.
+2. Give Claude the conventions files.
+3. Ask Claude to list everything that doesn't follow the conventions or should be
+   changed.
+4. Add the review comments to the PR.
+
+### [@MeiliV](https://github.com/MeiliV)
+
+**Implementing a feature**
+
+I run Codex in read-only mode, so I can check every change it proposes and approve
+the code before it goes into my files. I read the code at every step.
+
+1. Tell Codex which files to read and to follow `AGENTS.md` and
+   [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
+2. Describe the task to implement.
+3. Ask for the tests.
+4. Ask for the formatting and the documentation.
+
+**Reviewing the code**
+
+In a second, fresh chat, ask Codex to review the code.
+
+### [@feiyang2521](https://github.com/feiyang2521)
+
+_To be written._
+
+### [@Alaabrine](https://github.com/Alaabrine)
+
+_To be written._

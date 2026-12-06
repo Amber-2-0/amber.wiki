@@ -55,6 +55,8 @@ To run and test Amber with Firebase services, each developer needs the Amber Fir
 - Agents never switch branches, commit or push unless the developer asks.
 - The review agent may open the PR on `main` when authorized, but never approves or merges it; the developer makes the final decision.
 
+> For how each team member works with agents day to day, see [Agentic Workflow](Agentic-Workflow).
+
 ---
 
 ### Skill Definitions
