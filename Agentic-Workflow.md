@@ -10,27 +10,6 @@ one. The developer drives every step, inspects what it produced and decides what
 happens next. Agents never approve or
 merge a PR.
 
-```mermaid
-flowchart TD
-  branch[1. Create a branch from main] --> code
-  subgraph session1 [Session 1: coding and testing]
-    code[2. Code with the coding skill] --> readCode[You read the code]
-    readCode --> tests[3. Tests with the testing skill]
-    tests --> readTests[You read the tests]
-  end
-  readTests --> review
-  subgraph session2 [Session 2: a fresh session]
-    review[4. Review with the review-checklist skill]
-  end
-  review -->|an ISSUE| code
-  review -->|all OK| self[You review the code yourself]
-  self --> pr[Open the PR with the template]
-  pr --> ci[CI and Sonar run]
-  ci --> teammate[A teammate reviews the PR]
-  teammate -->|changes asked| code
-  teammate -->|approved, checks green| merge[Merge]
-```
-
 ### 1. Create a new branch
 
 - Start from an up-to-date `main`:
