@@ -18,8 +18,8 @@ merge a PR.
   git pull
   git checkout -b feature/<short-description>
   ```
-- Use the existing prefixes: `feature/` for new features, `fix/` for bug fixes and
-  `chore/` for maintenance.
+- Use the existing prefixes: `feature/` for new features, `fix/` for bug fixes,
+  `refactor/` for refactoring and `chore/` for maintenance.
 - Agents work directly on this branch in your checkout. They do not create their own
   branches or worktrees, switch branches, commit or push unless you ask them to.
 
