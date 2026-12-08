@@ -81,6 +81,8 @@ The tests are in `functions/test/`. They use fakes, not the emulators.
 | `deploy-functions.yml` | When a push to `main` changes `functions/` (not its tests), and by hand | Deploys the Cloud Functions, with `functions/storage.rules`. |
 | `sprint-release.yml` | On the sprint dates, and by hand | Builds the release APK and publishes a GitHub release with a changelog. |
 
+If a deploy fails, fix the cause and re-run the workflow from the Actions tab; don't deploy from a laptop. The functions deploy reads the functions' secrets (`ROUTES_API_KEY`, `PLACES_API_KEY`), so its service account needs Secret Manager Viewer, and the functions' runtime account (`<project-number>-compute@developer.gserviceaccount.com`) needs Secret Manager Secret Accessor, both for the whole project.
+
 To merge a PR, `main` requires one approval and the `CI` and `End-to-end tests` checks.
 
 The SonarCloud quality gate checks the new code: at least 95% coverage, at most 3% duplicated lines, an A rating for reliability, security and maintainability, and every security hotspot reviewed.
