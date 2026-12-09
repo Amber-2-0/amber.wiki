@@ -27,7 +27,7 @@ merge a PR.
 
 - Start a session with the **coding** skill
   ([`.github/skills/coding/SKILL.md`](https://github.com/Amber-2-0/amber/blob/main/.github/skills/coding/SKILL.md)).
-- Make sure the agent reads `AGENTS.md` first: MVVM, no Firebase in ViewModels, no
+- Make sure the agent reads [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) first: MVVM, no Firebase in ViewModels, no
   hardcoded user-visible text, attribution headers.
 - The code should be modular when that helps: a part that can be reused, tested on
   its own, or read more easily goes in its own function. One clear, longer function
@@ -90,7 +90,7 @@ merge a PR.
 
 When a change touches the UI (Compose screens, components, theme, strings), the agent
 **must read [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md) before writing any
-code**, in addition to `AGENTS.md`. Say so explicitly in the prompt, for example:
+code**, in addition to [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md). Say so explicitly in the prompt, for example:
 
 > Read `AGENTS.md` and `UI_CONVENTIONS_AGENT.md` before writing any code.
 
@@ -212,8 +212,8 @@ them:
 
 1. Open the branch from `main`, with the prefix that matches the change (`feature/`,
    `fix/` or `refactor/`), chosen before the first push.
-2. Ask Claude Code to write the code following `AGENTS.md` (and
-   `UI_CONVENTIONS_AGENT.md` for UI). Every changed file gets the attribution line,
+2. Ask Claude Code to write the code following [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) (and
+   [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md) for UI). Every changed file gets the attribution line,
    with my `Modified by` line last.
 3. Read the code, then ask for the tests. The rules for tests:
    - every changed file gets a test, or the PR says why it has none (previews and
@@ -269,35 +269,32 @@ Checklist, applied to the tests as well as the code:
 
 **Implementing a feature**
 
-1. Ask Claude Code to read `AGENTS.md` and
-   [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md), then explain the problem
-   and what I want it to do, without the tests.
-2. Read the code it produced. For UI, also check the result in the preview.
-3. If needed, ask for changes to the design, the documentation or the robustness
-   of the code. I read the code again after every change.
-4. Once I am satisfied, ask Claude Code to review all the new code and point out its
-   potential weaknesses. I take all of them into account.
-5. Ask Claude Code to add the tests and read them. If needed, ask for changes.
-6. Open the PR and write the description myself.
-7. Request the review.
-8. Read the review comments. If I find a comment relevant, I apply it myself or ask
-   Claude Code to, depending on the comment. Otherwise, I explain myself why I don't
-   find it relevant.
-9. Go back and forth until the PR is approved.
+Currently, I work with Claude Code. I read everything it gives me at every step. Claude does not modify anything on GitHub; I do the commits and pushes myself.
+
+1. I create a branch for the new code.
+2. First, I describe the problem and the behavior I expect. I ask for an estimation of the number of lines. 
+If this is within the number of lines expected for a PR, I tell him to implement it, while following [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) and [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md). At this point, I tell it not to write tests yet.
+If this is above, I reduce the scope of the description and repeat this until I'm satisfied. 
+3. I read the code it produces. For UI changes, I also check the result in the Compose preview or directly through `MainActivity`, when possible.
+If needed, I ask for changes to the design, the documentation, or the robustness of the code. I read the code again after each change.
+4. Once I'm satisfied with the implementation, I ask Claude Code to review all the new code and list its potential weaknesses. I go through each one and fix those that need it.
+5. I ask Claude Code to write the tests, then I read them and ask for changes if needed.
+6. I open the PR and write the description myself. Then I request a review.
+7. I read the review comments. If a comment is relevant, I apply it myself or ask Claude Code to apply it, depending on what it involves. If I disagree, I reply to explain why.
+8. I repeat this until the PR is approved.
 
 **Reviewing PRs**
 
-1. Read the PR description.
-2. Give the description to Claude Code and ask it to review the PR: agent
-   conventions, flaky tests, useless or misnamed tests, unused helper functions,
-   etc. This includes checking that the description matches the code and the task
-   on the Scrum board.
-3. In parallel, read the code and skim through the tests myself.
-4. Go through Claude Code's comments and add the relevant ones to the PR review. When
-   needed, ask Claude Code for clarification and the fix it recommends.
-5. Write the general comment.
-6. Once the author has addressed the review, check myself that every comment was
-   taken into account, then ask Claude Code to review again.
+1. I read the PR description and the scrum board. 
+2. I give the description to Claude Code and ask it to review the PR. I give a clear focus on the following aspects:
+- check that the code follows the conventions in the agent files.
+- check that the description matches both the code and the task on the Scrum board.
+- look for flaky tests, and useless or misnamed tests.
+- look for unused helper functions — that should be used — or code that should be extracted. 
+At the same time, I read the code myself and skim the tests.
+3. I go through Claude Code's findings and add the relevant ones to my review. When a finding is unclear, I ask Claude Code to explain it and, most of the time, suggest a fix or a possible solution.
+4. I write (most) of the general review comments. In all cases, I put them myself on GitHub and read them all. 
+5. Once the author has addressed the review, I check myself that every comment was handled. Then I ask Claude Code to review the PR again, following the previous steps.
 
 ### [@camomille299](https://github.com/camomille299)
 
@@ -335,7 +332,7 @@ I run Codex in read-only mode, so I can check every change it proposes and appro
 the code before it goes into my files. I read the code at every step.
 Codex does not modify anything in GitHub; I write commit messages myself.
 
-1. Tell Codex which files to read and to follow the project's `AGENTS.md` and
+1. Tell Codex which files to read and to follow the project's [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) and
    [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
 2. Codex also follows its own `AGENTS.md` in which I put all the feedback received from coaches and team members.
 3. Describe the task to implement.
@@ -343,7 +340,7 @@ Codex does not modify anything in GitHub; I write commit messages myself.
 5. Ask for a Jacoco report on the coverage on new code and adapt tests depending on it.
 6. Ask for the formatting and the documentation.
 
-**Reviewing the code**
+**Reviewing PRs**
 
 1. Read the PR description, the associated issue on the Scrum Board.
 2. Read the code by myself the first time.
