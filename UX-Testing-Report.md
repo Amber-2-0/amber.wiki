@@ -2,7 +2,22 @@
 
 > [!NOTE]
 > **Scope:** what we did with the [M2 report](https://github.com/ViktorJurczenko/amber/wiki/UX-Testing-Report/7eeb3e32f516bd899f4ba2a19f88adb514fe13cc) since 12 November, the issues from UX testing at the end of November, the coach feedback on M2, and the plan for Sprint 9 (from 5 December). UX tasks are tracked under [#53 Take UX Testing into account](https://github.com/ViktorJurczenko/amber/issues/53) on the Scrum Board.<br>
-> **Last updated:** 4 December 2026
+> **Last updated:** 9 December 2026
+
+## What we changed since the 4 December report
+
+We've fixed every problem from last week's testing that we planned to fix. The one left is dating a memory in the future (#315), which moves to the next sprint.
+
+| Problem from testing | Now | Issue / PR |
+|---|---|---|
+| Upload Picture gives no feedback on the picture you chose | **Fixed.** The chosen picture is shown on the upload screen. | [#52](https://github.com/ViktorJurczenko/amber/issues/52), #360 |
+| On Upload Audio, the Add button in the add-person popup is never enabled | **Fixed.** It turns on once a name is filled in, and the new person is selected right away. | [#306](https://github.com/ViktorJurczenko/amber/issues/306), #374 |
+| The location field says "Another place", and the places it finds push the form down | **Fixed.** It now says "Enter an address", and the places show in a floating list. | [#298](https://github.com/ViktorJurczenko/amber/issues/298), #348 |
+| Searching "EPFL" saves the street address; shops like "Migros" aren't found | **Fixed.** Search uses Google Places, finds real places near you and saves them by name. | [#314](https://github.com/ViktorJurczenko/amber/issues/314), #350, #351 |
+| Home doesn't say what the calendar is for | **Fixed.** "Your appointments" sits above the calendar, with an explanation under it. | [#299](https://github.com/ViktorJurczenko/amber/issues/299) |
+| A memory can still be dated in the future | **Next sprint.** The year stops at this year, but a later month or day can still be picked. | [#315](https://github.com/ViktorJurczenko/amber/issues/315) |
+
+---
 
 ## At a glance
 
