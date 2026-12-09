@@ -6,7 +6,7 @@
 
 ## What we changed since the 4 December report
 
-We've fixed every problem from last week's testing that we planned to fix. The one left is dating a memory in the future (#315), which moves to the next sprint.
+We've fixed every problem from last week's testing that we planned to fix.
 
 | Problem from testing | Now | Issue / PR |
 |---|---|---|
@@ -15,7 +15,6 @@ We've fixed every problem from last week's testing that we planned to fix. The o
 | The location field says "Another place", and the places it finds push the form down | **Fixed.** It now says "Enter an address", and the places show in a floating list. | [#298](https://github.com/ViktorJurczenko/amber/issues/298), #348 |
 | Searching "EPFL" saves the street address; shops like "Migros" aren't found | **Fixed.** Search uses Google Places, finds real places near you and saves them by name. | [#314](https://github.com/ViktorJurczenko/amber/issues/314), #350, #351 |
 | Home doesn't say what the calendar is for | **Fixed.** "Your appointments" sits above the calendar, with an explanation under it. | [#299](https://github.com/ViktorJurczenko/amber/issues/299) |
-| A memory can still be dated in the future | **Next sprint.** The year stops at this year, but a later month or day can still be picked. | [#315](https://github.com/ViktorJurczenko/amber/issues/315) |
 
 ---
 
@@ -155,4 +154,4 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 
 </details>
 
-Still on the Sprint Backlog but not in this plan: [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer (ViktorJurczenko) and [#315](https://github.com/ViktorJurczenko/amber/issues/315) Don’t let a memory be dated in the future.
+Still on the Sprint Backlog but not in this plan: [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer (ViktorJurczenko).
