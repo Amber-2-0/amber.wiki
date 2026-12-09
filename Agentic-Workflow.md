@@ -406,7 +406,7 @@ GitHub (review comments, PR description) stays in English.
 
 ### [@Alaabrine](https://github.com/Alaabrine)
 
-Along with Android Studio, I use Cursor to implement features, bug fixes and refactors.
+Along with Android Studio, I use Cursor for agentic coding.
 
 **Implementing new features**
 
