@@ -78,7 +78,7 @@ The tests are in `functions/test/`. They use fakes, not the emulators.
 | `ci.yml` (check `CI`) | Each push to a PR, and each push to `main` | Checks the formatting, builds the app, runs the Functions tests, the tests on a device, and the unit and rules tests. Then it sends the coverage to SonarCloud. |
 | `e2e.yml` (check `End-to-end tests`) | On a PR with the `e2e` label, every night on `main`, and by hand | Runs the end-to-end tests on the Firebase emulators. On a PR without the label, the check is skipped. |
 | `deploy-firestore-rules.yml` | When a push to `main` changes the Firestore rules or indexes, and by hand | Deploys the Firestore rules and indexes to the real project. |
-| `deploy-functions.yml` | When a push to `main` changes `functions/` (not its tests), and by hand | Deploys the Cloud Functions, with `functions/storage.rules`. |
+| `deploy-functions.yml` | When a push to `main` changes `functions/` (not its tests), and by hand | Deploys the Cloud Functions. They carry `functions/storage.rules`, which new circles' buckets get (existing buckets: see below). |
 | `sprint-release.yml` | On the sprint dates, and by hand | Builds the release APK and publishes a GitHub release with a changelog. |
 
 If a deploy fails, fix the cause and re-run the workflow from the Actions tab; don't deploy from a laptop. The functions deploy reads the functions' secrets (`ROUTES_API_KEY`, `PLACES_API_KEY`), so its service account needs Secret Manager Viewer, and the functions' runtime account (`<project-number>-compute@developer.gserviceaccount.com`) needs Secret Manager Secret Accessor, both for the whole project.
@@ -87,4 +87,4 @@ To merge a PR, `main` requires one approval and the `CI` and `End-to-end tests` 
 
 The SonarCloud quality gate checks the new code: at least 95% coverage, at most 3% duplicated lines, an A rating for reliability, security and maintainability, and every security hotspot reviewed.
 
-A change to `functions/storage.rules` is deployed with the functions, and the buckets of new circles get it. The buckets of existing circles keep their old rules. To update them, run `node scripts/refreshFamilyBucketRules.js` from `functions/` (see [How the Code Works](How-the-Code-Works#one-storage-bucket-per-care-circle)).
+A change to `functions/storage.rules` ships with the functions, and the buckets of new circles get it. Nothing in CI updates the buckets of existing circles: they keep their old rules until someone runs `node scripts/refreshFamilyBucketRules.js` from `functions/` (see [How the Code Works](How-the-Code-Works#one-storage-bucket-per-care-circle)).
