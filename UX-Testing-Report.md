@@ -1,24 +1,103 @@
-# UX Testing Report — 4 December
+# UX Testing Report — 9 December
 
 > [!NOTE]
-> **Scope:** what we did with the [M2 report](https://github.com/ViktorJurczenko/amber/wiki/UX-Testing-Report/7eeb3e32f516bd899f4ba2a19f88adb514fe13cc) since 12 November, the issues from UX testing at the end of November, the coach feedback on M2, and the plan for Sprint 9 (from 5 December). UX tasks are tracked under [#53 Take UX Testing into account](https://github.com/ViktorJurczenko/amber/issues/53) on the Scrum Board.<br>
+> **Scope:** where each task from the end-of-November UX testing stands, compared with the [4 December report](#previous-report--4-december) below. UX tasks are tracked under [#53 Take UX Testing into account](https://github.com/Amber-2-0/amber/issues/53) on the Scrum Board. Tasks from the coaches' M2 feedback and from PR reviews are on the board but not in this report.<br>
 > **Last updated:** 9 December 2026
 
-## What we changed since the 4 December report
+## At a glance
 
-We've fixed every problem from last week's testing that we planned to fix.
+Of the 36 tasks from UX testing in the Sprint 9 plan:
 
-| Problem from testing | Now | Issue / PR |
-|---|---|---|
-| Upload Picture gives no feedback on the picture you chose | **Fixed.** The chosen picture is shown on the upload screen. | [#52](https://github.com/ViktorJurczenko/amber/issues/52), #360 |
-| On Upload Audio, the Add button in the add-person popup is never enabled | **Fixed.** It turns on once a name is filled in, and the new person is selected right away. | [#306](https://github.com/ViktorJurczenko/amber/issues/306), #374 |
-| The location field says "Another place", and the places it finds push the form down | **Fixed.** It now says "Enter an address", and the places show in a floating list. | [#298](https://github.com/ViktorJurczenko/amber/issues/298), #348 |
-| Searching "EPFL" saves the street address; shops like "Migros" aren't found | **Fixed.** Search uses Google Places, finds real places near you and saves them by name. | [#314](https://github.com/ViktorJurczenko/amber/issues/314), #350, #351 |
-| Home doesn't say what the calendar is for | **Fixed.** "Your appointments" sits above the calendar, with an explanation under it. | [#299](https://github.com/ViktorJurczenko/amber/issues/299) |
+| Fixed | In review | Not started | Dropped |
+|:---:|:---:|:---:|:---:|
+| 14 | 9 | 12 | 1 |
+
+- **All the P0 bugs from testing are fixed except one.** The add-person popup on Upload Audio (#306), Upload Text (#267), the person page for caregivers (#341) and Caregiver Home reloading (#343) are fixed. Text that changes once a screen has loaded (#342) isn't started yet.
+- **In review:** 9 tasks have an open PR and will be marked Fixed once they're merged.
+- **Dropped:** removing a profile photo in the backend (#310). Two problems from earlier reports were dropped too: caregivers seeing and editing the memories they added (#51), and dating a memory in the future (#315).
 
 ---
 
-## At a glance
+## Where each task stands
+
+Click a group to open its list. “Who” is the person doing it this sprint.
+
+<details>
+<summary><b>Fixed</b> — 14 tasks</summary>
+
+| | Task | Now | PR | Who |
+|:---:|---|---|---|---|
+| **P0** | [#306](https://github.com/Amber-2-0/amber/issues/306) Upload Audio: the Add button in the add-person popup is never enabled | It turns on once a name is filled in, and the new person is selected right away. | #374 | Lou-Anne |
+| **P0** | [#267](https://github.com/Amber-2-0/amber/issues/267) Upload Text: fix related people and location | Related people and the full address are shown and saved. | #383 | Mary |
+| **P0** | [#341](https://github.com/Amber-2-0/amber/issues/341) Person page is patient-only but caregivers can open it | The person page works for caregivers too. | #357 | Camille |
+| **P0** | [#343](https://github.com/Amber-2-0/amber/issues/343) Caregiver Home reloads every time you open it | It keeps what it loaded. | #384 | Meili |
+| **P0** | [#330](https://github.com/Amber-2-0/amber/issues/330) Go somewhere: move the memories to the bottom | Places are grouped by kind under the search, with memories at the bottom. | #349 | Neha |
+| **P0** | [#305](https://github.com/Amber-2-0/amber/issues/305) Show texts on a person's page | Texts show on a person's page, with the shared story card. | #382 | Mary |
+| **P0** | Map: open texts from the media popup | Texts open from the map's media popup. | #382 | Meili |
+| **P0** | [#334](https://github.com/Amber-2-0/amber/issues/334) Calendar: show today in another colour or in bold | Today stands out on the calendar. | #372 | Meili |
+| **P0** | [#60](https://github.com/Amber-2-0/amber/issues/60) End-to-end test: memories on the patient's map | A caregiver's memory is checked to show as a pin on the patient's map. | #352 | Neha |
+| **P0** | [#35](https://github.com/Amber-2-0/amber/issues/35) End-to-end test: uploading audio through data/media | A caregiver's audio memo is checked to go through data/media. | #374 | Viktor |
+| **P0** | [#52](https://github.com/Amber-2-0/amber/issues/52) Upload Picture: show the chosen picture | The chosen picture is shown on the upload screen. | #360 | Lou-Anne |
+| **P0** | [#314](https://github.com/Amber-2-0/amber/issues/314) Searching “EPFL” saves the street address | Search uses Google Places, finds real places near you and saves them by name. | #350, #351 | Neha |
+| **P0** | [#335](https://github.com/Amber-2-0/amber/issues/335) Amber shouldn't be presented as a person | Mentions of Amber as a person are removed. | #376 | Meili |
+| **P1** | [#298](https://github.com/Amber-2-0/amber/issues/298) Location field: “Enter an address”, places listed under it | The field says “Enter an address”, and the places show in a floating list. | #348 | Neha |
+
+</details>
+
+<details>
+<summary><b>In review</b> — 9 tasks</summary>
+
+| | Task | PR | Who |
+|:---:|---|---|---|
+| **P0** | [#329](https://github.com/Amber-2-0/amber/issues/329) Change the information text on Saved places | #396 | Mary |
+| **P0** | [#331](https://github.com/Amber-2-0/amber/issues/331) Rename “patient / caregiver / care circle” into less medical words (Alzheimer Vaud) | #375 | Meili |
+| **P0** | [#332](https://github.com/Amber-2-0/amber/issues/332) Related-person buttons: long names wrap onto several lines | #388 | Camille |
+| **P0** | [#333](https://github.com/Amber-2-0/amber/issues/333) Add a picture in the add-person popup | #364, #391 | Alaa |
+| **P0** | [#282](https://github.com/Amber-2-0/amber/issues/282) Calendar popup: a day's appointments | #386, #387 | Lou-Anne |
+| **P0** | [#321](https://github.com/Amber-2-0/amber/issues/321) Patient-sized popup for adding an appointment | #379 | Lou-Anne |
+| **P0** | [#313](https://github.com/Amber-2-0/amber/issues/313) Create profile: remove the picture you just chose | #378 | Alaa |
+| **P0** | [#297](https://github.com/Amber-2-0/amber/issues/297) Refactor the caregiver Parameters screen | #394 | Meili |
+| **P1** | [#338](https://github.com/Amber-2-0/amber/issues/338) Show a pin when the patient looks up a place | #385 | Meili |
+
+</details>
+
+<details>
+<summary><b>Not started</b> — 12 tasks</summary>
+
+| | Task | Who |
+|:---:|---|---|
+| **P0** | [#342](https://github.com/Amber-2-0/amber/issues/342) Screens show text while loading that changes once loaded | Camille |
+| **P0** | [#316](https://github.com/Amber-2-0/amber/issues/316) Caregiver Home says which circle you're in, and switches after joining one | Camille |
+| **P0** | [#287](https://github.com/Amber-2-0/amber/issues/287) Repeat an appointment (frontend) | Viktor |
+| **P0** | [#344](https://github.com/Amber-2-0/amber/issues/344) Media card: add space between Show more / Show less and the place | Camille |
+| **P0** | [#345](https://github.com/Amber-2-0/amber/issues/345) In French, use “Retour” where nothing is being cancelled | Alaa |
+| **P1** | [#336](https://github.com/Amber-2-0/amber/issues/336) Popups: keep the header visible when scrolling | Meili |
+| **P1** | [#299](https://github.com/Amber-2-0/amber/issues/299) Home: “Your appointments” above the calendar, and an explanation under it | Viktor |
+| **P1** | [#337](https://github.com/Amber-2-0/amber/issues/337) UI conventions: add the rules for centring titles | Lou-Anne |
+| **P1** | [#233](https://github.com/Amber-2-0/amber/issues/233) Shared location field for uploads and appointments | Alaa |
+| **P1** | [#232](https://github.com/Amber-2-0/amber/issues/232) Shared people picker | Alaa |
+| **P2** | [#339](https://github.com/Amber-2-0/amber/issues/339) Upload: pick the place by tapping on the map | Meili |
+| **P2** | [#340](https://github.com/Amber-2-0/amber/issues/340) A deleted caregiver account becomes a Person | Neha |
+
+</details>
+
+<details>
+<summary><b>Dropped</b> — 1 task</summary>
+
+| | Task | Who |
+|:---:|---|---|
+| **P0** | [#310](https://github.com/Amber-2-0/amber/issues/310) Remove a profile photo (backend) | Alaa |
+
+</details>
+
+---
+
+## Previous report — 4 December
+
+<details>
+<summary>Open the 4 December report: what we did with the M2 report, Sprint 8, and the Sprint 9 plan</summary>
+
+### At a glance
 
 **Sprint 8 is closed.** 9 bug fixes from the coaches’ M2 feedback are done, including all the P0 ones that were in progress (sign-out warning, centred titles, offline message).
 
@@ -42,7 +121,7 @@ We've fixed every problem from last week's testing that we planned to fix.
 
 ---
 
-## Fixed since the M2 report
+### Fixed since the M2 report
 
 | Issue | Now | PR |
 |---|---|---|
@@ -57,7 +136,7 @@ We've fixed every problem from last week's testing that we planned to fix.
 | Signing in offline sends people to Google’s error screen (coaches, P0) | **Fixed.** Amber shows its own offline message. | #324 |
 | Landscape: one field fits on the upload form (N26); the patient’s photo is cropped | **No longer applies.** The app is locked to portrait. | #300 |
 
-## Done on the Scrum Board (Sprint 8)
+### Done on the Scrum Board (Sprint 8)
 
 The bug fixes and UX tasks closed this sprint, all under [#241](https://github.com/ViktorJurczenko/amber/issues/241) Bug fixes from coaches M2:
 
@@ -75,7 +154,7 @@ The bug fixes and UX tasks closed this sprint, all under [#241](https://github.c
 
 ---
 
-## Sprint 9 plan (from 5 December)
+### Sprint 9 plan (from 5 December)
 
 Click a group to open its list. Sizes go from really small to enormous. “Who” is the person doing it this sprint.
 
@@ -155,3 +234,5 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 </details>
 
 Still on the Sprint Backlog but not in this plan: [#244](https://github.com/ViktorJurczenko/amber/issues/244) Split big files and harmonise the data layer (ViktorJurczenko).
+
+</details>
