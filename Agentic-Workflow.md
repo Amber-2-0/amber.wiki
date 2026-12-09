@@ -349,7 +349,62 @@ Codex does not modify anything in GitHub; I write commit messages myself.
 
 ### [@feiyang2521](https://github.com/feiyang2521)
 
-_To be written._
+### [@feiyang2521](https://github.com/feiyang2521)
+
+I work in Cursor on my local checkout. The agent edits the current feature
+branch in place. It does not switch branches, commit, push, open or merge a PR
+unless I ask. Chat with the agent is usually in Chinese; anything I paste onto
+GitHub (review comments, PR description) stays in English.
+
+**Planning**
+
+1. Read the issue / Scrum task and the related screens on `main` (or the open
+   PR) before starting.
+2. Ask Cursor for a short plan: files to touch, whether it stays under the
+   PR size target, and what to test. Shrink the scope if the plan is too big.
+3. Keep local-only files out of the work (`AGENTS.md`, `settings.gradle.kts`,
+   `gradle/gradle-daemon-jvm.properties`, `app/google-services.json`).
+
+**Implementing a feature**
+
+1. Create the branch from an up-to-date `main` (`feature/`, `fix/` or
+   `refactor/`), or check out an existing PR branch. Merge latest `main` into
+   the branch when I switch PRs or before a push that needs it.
+2. Start coding with Cursor. Tell it to read [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md)
+   first, and [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md)
+   when the change is UI. I got my own version of AGENTS.md to let it work with more restriction. 
+3. Read the code. For UI, install the build on the emulator when the bug is
+   visual (layout, empty states, error under a field) and fix from what I see.
+4. Ask for tests in the same session once the code looks right. Target: new-code
+   Jacoco line coverage above 95%, real behavior, no default-only tests, group
+   checks for the same component. Cursor runs the focused unit tests; before a
+   PR I also ask for `./gradlew ktfmtCheck`, `./gradlew check` and
+   `./gradlew build` and put the results in the description.
+5. Commit and push only when I say so, to **Amber-2-0**
+   (`https://github.com/Amber-2-0/amber`). Fill the PR template; for UI PRs add
+   before/after screenshots and a short navigation clip. Update the description
+   when the branch gains merge-from-main, a CI fix, or new tests.
+6. When CI fails, ask Cursor to dig the job log, fix the cause, push again, and
+   update the description if the bug story changed. Do not run the Firebase
+   deployer.
+
+**Reviewing PRs**
+
+1. Read the PR description, the linked issue, and the diff myself first.
+2. Ask Cursor (fresh session when it is a full review) to:
+   - run the touched unit test classes twice on the PR head;
+   - put `main`'s version of each changed screen back and run the new tests
+     twice (they should fail if the tests really catch the bug);
+   - break each new behavior on purpose (remove the popup / wire, noop
+     `onDismiss`, wrong message, wrong `isPatient`, …) and report
+     **Caught** vs **Not caught**;
+   - check description claims vs code (issue link / `Closes`, screenshots,
+     sizes, test counts).
+3. Turn that into an draft English review I can paste: short overall take, what I
+   ran, Caught / Not caught, then description notes. Inline comments for the
+   concrete gaps (for example a missing saved-place tap test).
+4. Then I double-checked using github copilot to see if there's any bug left
+5. I post the review myself. 
 
 ### [@Alaabrine](https://github.com/Alaabrine)
 
