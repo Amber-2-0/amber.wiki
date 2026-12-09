@@ -6,15 +6,14 @@
 
 ## At a glance
 
-Of the 36 tasks from UX testing in the Sprint 9 plan:
+Of the 35 tasks from UX testing in the Sprint 9 plan:
 
-| Fixed | In review | Not started | Dropped |
-|:---:|:---:|:---:|:---:|
-| 14 | 9 | 12 | 1 |
+| Fixed | In review | Not started |
+|:---:|:---:|:---:|
+| 14 | 9 | 12 |
 
 - **All the P0 bugs from testing are fixed except one.** The add-person popup on Upload Audio (#306), Upload Text (#267), the person page for caregivers (#341) and Caregiver Home reloading (#343) are fixed. Text that changes once a screen has loaded (#342) isn't started yet.
 - **In review:** 9 tasks have an open PR and will be marked Fixed once they're merged.
-- **Dropped:** removing a profile photo in the backend (#310). Two problems from earlier reports were dropped too: caregivers seeing and editing the memories they added (#51), and dating a memory in the future (#315).
 
 ---
 
@@ -78,15 +77,6 @@ Click a group to open its list. “Who” is the person doing it this sprint.
 | **P1** | [#232](https://github.com/Amber-2-0/amber/issues/232) Shared people picker | Alaa |
 | **P2** | [#339](https://github.com/Amber-2-0/amber/issues/339) Upload: pick the place by tapping on the map | Meili |
 | **P2** | [#340](https://github.com/Amber-2-0/amber/issues/340) A deleted caregiver account becomes a Person | Neha |
-
-</details>
-
-<details>
-<summary><b>Dropped</b> — 1 task</summary>
-
-| | Task | Who |
-|:---:|---|---|
-| **P0** | [#310](https://github.com/Amber-2-0/amber/issues/310) Remove a profile photo (backend) | Alaa |
 
 </details>
 
