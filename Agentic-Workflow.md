@@ -349,8 +349,6 @@ Codex does not modify anything in GitHub; I write commit messages myself.
 
 ### [@feiyang2521](https://github.com/feiyang2521)
 
-### [@feiyang2521](https://github.com/feiyang2521)
-
 I work in Cursor on my local checkout. The agent edits the current feature
 branch in place. It does not switch branches, commit, push, open or merge a PR
 unless I ask. Chat with the agent is usually in Chinese; anything I paste onto
@@ -408,4 +406,29 @@ GitHub (review comments, PR description) stays in English.
 
 ### [@Alaabrine](https://github.com/Alaabrine)
 
-_To be written._
+Along with Android Studio, I use Cursor to implement features, bug fixes and refactors.
+
+**Implementing new features**
+
+1. I read and understand the specs required for a feature, as described in the scrum board. 
+2. In a feature branch, I prompt Cursor in Plan mode to draft an initial plan for the feature, giving it the specs I require, along with read access to the issue itself.
+3. I read and iterate over the plan until I am happy with how it is.
+4. Using the plan, I have the agent generate three prompts:
+  - One for producing the production code.
+  - One for producing the tests for the new code.
+  - One for reviewing the code.
+
+These prompts are all asked to follow `AGENTS.md` and `UI_CONVENTIONS_AGENT.md`
+
+5. I run these three the first two prompts serially (NOT in parallel). For each of the failing tests in the produced test suite, I identify the scope of the failing test, and run a bug-fixing prompt (scoped on the test's target code) where that test's success is the acceptance criteria
+6. I run the review prompt (in Ask mode), and let it run as I read the code and tests that was produced, and make adjustments as needed.
+7. When I'm happy with the shape of the code, I have my agent draft a PR, which I then read (and modify if needed) and open.
+
+**Reviewing a Pull Request:**
+
+1. I read the issue it resolves, and the PR description. If the PR is too long to be reliably reviewed, I ask for it to be split.
+2. I prompt Cursor and ask it to draft a review, telling it to fetch the PR, read its description, its related issue(s), then to flag code for me to review based on convention violations and bugs/missing functionalities.
+3. In parallel, I read the code myself on the PR page and try to flag more issues. I also pull the related branch and check Previews for UI PRs.
+4. Based on the code I flag, and the flags that my agent makes (that I agree with), I have inline comments drafted by Cursor, which are then placed in their corresponding place in the PR.
+5. I make my review decision (Approve or Request Changes).
+6. Once the contributor has addressed my comments, I check that the comments I made were addressed correctly, then iteratively repeat step 3 to 6 until I am happy with the changes.
