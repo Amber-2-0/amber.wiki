@@ -91,7 +91,7 @@ Click a group to open its list. “Who” is the person doing it this sprint.
 
 **Sprint 8 is closed.** 9 bug fixes from the coaches’ M2 feedback are done, including all the P0 ones that were in progress (sign-out warning, centred titles, offline message).
 
-**Sprint 9 has 43 tasks:** 7 bug fixes, 28 features (functional bug fixes) and 8 refactors. 33 of them are P0.
+**Sprint 9 has 42 tasks:** 7 bug fixes, 27 features (functional bug fixes) and 8 refactors. 32 of them are P0.
 
 > [!IMPORTANT]
 > **Fix first:** the P0 bugs. They leave people stuck or show the wrong thing.
@@ -105,7 +105,7 @@ Click a group to open its list. “Who” is the person doing it this sprint.
 
 | | Bug fixes | Features | Refactors |
 |---|:---:|:---:|:---:|
-| **P0** | 7 | 21 | 5 |
+| **P0** | 7 | 20 | 5 |
 | **P1** | — | 4 | 3 |
 | **P2** | — | 3 | — |
 
@@ -164,7 +164,7 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 </details>
 
 <details>
-<summary><b>Features/Functional bug fixes · P0</b> — 21 tasks</summary>
+<summary><b>Features/Functional bug fixes · P0</b> — 20 tasks</summary>
 
 | | Task | Size | From | Who |
 |:---:|---|:---:|---|---|
@@ -183,7 +183,6 @@ Click a group to open its list. Sizes go from really small to enormous. “Who�
 | **P0** | [#261](https://github.com/ViktorJurczenko/amber/issues/261) Errors on screen instead of 2-second toasts: one shared helper that shows a popup | Big | Coaches (M2) | Camille |
 | **P0** | [#52](https://github.com/ViktorJurczenko/amber/issues/52) Upload Picture: show the chosen picture | Medium | UX testing | Lou-Anne |
 | **P0** | [#321](https://github.com/ViktorJurczenko/amber/issues/321) Patient-sized popup for adding an appointment (1 of 3 parts done) | 3 small | UX testing | Lou-Anne |
-| **P0** | [#310](https://github.com/ViktorJurczenko/amber/issues/310) Remove a profile photo (backend) | Medium | UX testing | Alaa |
 | **P0** | [#313](https://github.com/ViktorJurczenko/amber/issues/313) Create profile: remove the picture you just chose (frontend, needs #333) | Small | UX testing | Alaa |
 | **P0** | [#314](https://github.com/ViktorJurczenko/amber/issues/314) Searching “EPFL” saves the street address, so the memory shows “Route Cantonale, 1015 Lausanne” instead of “EPFL” | Medium | UX testing | Neha |
 | **P0** | [#316](https://github.com/ViktorJurczenko/amber/issues/316) Caregiver Home says which circle you're in, and switches to the new circle after joining one | Small | UX testing | Camille |
