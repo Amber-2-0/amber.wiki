@@ -418,7 +418,7 @@ Along with Android Studio, I use Cursor for agentic coding.
   - One for producing the tests for the new code.
   - One for reviewing the code.
 
-These prompts are all asked to follow `AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) and [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
+These prompts are all asked to follow [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) and [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
 
 5. I run these three the first two prompts serially (NOT in parallel). For each of the failing tests in the produced test suite, I identify the scope of the failing test, and run a bug-fixing prompt (scoped on the test's target code) where that test's success is the acceptance criteria
 6. I run the review prompt (in Ask mode), and let it run as I read the code and tests that was produced, and make adjustments as needed.
