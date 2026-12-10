@@ -414,9 +414,9 @@ Along with Android Studio, I use Cursor for agentic coding.
 2. In a feature branch, I prompt Cursor in Plan mode to draft an initial plan for the feature, giving it the specs I require, along with read access to the issue itself.
 3. I read and iterate over the plan until I am happy with how it is.
 4. Using the plan, I have the agent generate three prompts:
-  - One for producing the production code.
-  - One for producing the tests for the new code.
-  - One for reviewing the code.
+   - One for producing the production code.
+   - One for producing the tests for the new code.
+   - One for reviewing the code.
 
 These prompts are all asked to follow [`AGENTS.md`](https://github.com/Amber-2-0/amber/blob/main/AGENTS.md) and [`UI_CONVENTIONS_AGENT.md`](https://github.com/Amber-2-0/amber/blob/main/UI_CONVENTIONS_AGENT.md).
 
