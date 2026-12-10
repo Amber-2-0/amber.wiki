@@ -93,7 +93,8 @@ We use **Model-View-ViewModel (MVVM)** architecture. The ViewModels **never** im
 
 ### Architecture Diagram
 
-<img width="1034" height="368" alt="image" src="https://github.com/user-attachments/assets/ff3709e3-8486-46ae-a8d0-7c30a8790009" />
+<img width="1034" height="368" alt="image" src="https://github.com/user-attachments/assets/a72add4a-926e-4395-96ab-25362c483707" />
+
 
 It can be looked in further details [here](https://excalidraw.com/#room=fc05d3c287f01c8fcdd8,a8dnL57vePeVSGdtKxBGcw)
 
