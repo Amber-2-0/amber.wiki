@@ -111,8 +111,8 @@ It can be looked in further details [here](https://excalidraw.com/#room=fc05d3c2
 <img width="497" height="403" alt="image" src="https://github.com/user-attachments/assets/17b87050-ee65-4602-811f-99ba715fc084" />
 
 
-This draft doesn't have the navigation connection explications, to see them look directly on the excalidraw:
-https://excalidraw.com/#json=e0dD0V-jUD4LUXxJZyHdN,-zehzw29F60Mb7we7sX8IQ
+This draft doesn't have the navigation connection explications, to see them look directly on the [excalidraw](https://excalidraw.com/#json=e0dD0V-jUD4LUXxJZyHdN,-zehzw29F60Mb7we7sX8IQ).
+
 > *This is a preliminary draft, which will evolve as our work progresses throughout future sprints.*
 
 ---
