@@ -108,11 +108,10 @@ It can be looked in further details [here](https://excalidraw.com/#room=fc05d3c2
 
 ### Navigation Diagram
 
-<img width="212" height="376" alt="image" src="https://github.com/user-attachments/assets/2e72f65f-945a-4652-a852-e7cf07a65ee3" />
-<img width="497" height="403" alt="image" src="https://github.com/user-attachments/assets/17b87050-ee65-4602-811f-99ba715fc084" />
+<img width="196" height="381" alt="image" src="https://github.com/user-attachments/assets/697dbfb4-d162-468d-b9eb-d0c8055f21b0" />
+<img width="547" height="416" alt="image" src="https://github.com/user-attachments/assets/4b5f318b-7c22-427a-a908-871214ffd329" />
 
-
-This draft doesn't have the navigation connection explications, to see them look directly on the [excalidraw](https://excalidraw.com/#json=e0dD0V-jUD4LUXxJZyHdN,-zehzw29F60Mb7we7sX8IQ).
+This draft doesn't have the navigation connection explications, to see them look directly on the [excalidraw (https://excalidraw.com/#json=1mE4AJfXI7IOrYmAIJZfk,g0gTnD1MbYoihyu85ND2Gg).
 
 > *This is a preliminary draft, which will evolve as our work progresses throughout future sprints.*
 
