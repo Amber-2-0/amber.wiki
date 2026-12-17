@@ -1,10 +1,83 @@
-# UX Testing Report — 13 December
+# UX Testing Report — Final (18 December)
 
 > [!NOTE]
-> **Scope:** where each task from the end-of-November UX testing stands, compared with the [10 December report](#previous-report--10-december) below. UX tasks are tracked under [#53 Take UX Testing into account](https://github.com/Amber-2-0/amber/issues/53) on the Scrum Board. Tasks from the coaches' M2 feedback and from PR reviews are on the board but not in this report.<br>
-> **Last updated:** 13 December 2026
+> **Scope:** the final state of every task from the end-of-November UX testing, compared with the [13 December report](#previous-report--13-december) below. UX tasks were tracked under [#53 Take UX Testing into account](https://github.com/Amber-2-0/amber/issues/53) on the Scrum Board. Tasks from the coaches' M2 feedback and from PR reviews are on the board but not in this report.<br>
+> **Last updated:** 18 December 2026
 
 ## At a glance
+
+All 33 tasks from UX testing that stayed in the plan are fixed.
+
+| Fixed | In review | Not started |
+|:---:|:---:|:---:|
+| 33 | 0 | 0 |
+
+- **The last P0 bug from testing is fixed:** screens no longer show text while loading that changes once loaded ([#342](https://github.com/Amber-2-0/amber/issues/342)).
+- **The 4 tasks still open on 13 December are fixed:** loading text ([#342](https://github.com/Amber-2-0/amber/issues/342)), arriving in the new circle after joining one ([#316](https://github.com/Amber-2-0/amber/issues/316)), the shared people picker ([#232](https://github.com/Amber-2-0/amber/issues/232)) and the rules for centring titles ([#337](https://github.com/Amber-2-0/amber/issues/337)).
+- **Dropped:** 2 tasks, both P2: picking the place by tapping on the map (#339) and a deleted caregiver becoming a Person (#340). They were dropped on 10 December.
+
+---
+
+## Where each task stands
+
+Click a group to open its list. “Who” is the person who did it.
+
+<details>
+<summary><b>Fixed</b> — 33 tasks</summary>
+
+New since 13 December:
+
+| | Task | Now | PR | Who |
+|:---:|---|---|---|---|
+| **P0** | [#342](https://github.com/Amber-2-0/amber/issues/342) Screens show text while loading that changes once loaded | While a screen loads, only the parts that won't change are shown. | #467 | Mary |
+| **P0** | [#316](https://github.com/Amber-2-0/amber/issues/316) Caregiver Home says which circle you're in, and switches after joining one | After joining a circle, you arrive in the new one. | #459 | Lou-Anne |
+| **P1** | [#232](https://github.com/Amber-2-0/amber/issues/232) Shared people picker | Uploads and appointments use the same people picker, and appointments can have attendees. | #489, #490, #491 | Alaa |
+| **P1** | [#337](https://github.com/Amber-2-0/amber/issues/337) UI conventions: add the rules for centring titles | The UI conventions say how to centre titles. | #472 | Meili |
+
+Fixed by 13 December:
+
+| | Task | PR | Who |
+|:---:|---|---|---|
+| **P0** | [#333](https://github.com/Amber-2-0/amber/issues/333) Add a picture in the add-person popup | #391 | Alaa |
+| **P0** | [#287](https://github.com/Amber-2-0/amber/issues/287) Repeat an appointment (frontend) | #414, #415, #435, #438 | Viktor |
+| **P0** | [#345](https://github.com/Amber-2-0/amber/issues/345) In French, use “Retour” where nothing is being cancelled | #411 | Alaa |
+| **P0** | [#297](https://github.com/Amber-2-0/amber/issues/297) Refactor the caregiver Parameters screen | #394 | Meili |
+| **P1** | [#336](https://github.com/Amber-2-0/amber/issues/336) Popups: keep the header visible when scrolling | #421 | Lou-Anne, Meili |
+| **P0** | [#331](https://github.com/Amber-2-0/amber/issues/331) Rename “patient / caregiver / care circle” into less medical words (Alzheimer Vaud) | #375 | Meili |
+| **P0** | [#332](https://github.com/Amber-2-0/amber/issues/332) Related-person buttons: long names wrap onto several lines | #388 | Camille |
+| **P0** | [#282](https://github.com/Amber-2-0/amber/issues/282) Calendar popup: a day's appointments | #386, #387 | Lou-Anne |
+| **P0** | [#321](https://github.com/Amber-2-0/amber/issues/321) Patient-sized popup for adding an appointment | #379 | Lou-Anne |
+| **P0** | Create profile: remove the picture you just chose | #378 | Viktor |
+| **P0** | [#329](https://github.com/Amber-2-0/amber/issues/329) Change the information text on Saved places | #396 | Mary |
+| **P0** | [#344](https://github.com/Amber-2-0/amber/issues/344) Media card: add space between Show more / Show less and the place | #410 | Camille |
+| **P1** | [#338](https://github.com/Amber-2-0/amber/issues/338) Show a pin when the patient looks up a place | #385 | Meili |
+| **P1** | [#299](https://github.com/Amber-2-0/amber/issues/299) Home: “Your appointments” above the calendar, and an explanation under it | #412 | Viktor |
+| **P1** | [#233](https://github.com/Amber-2-0/amber/issues/233) Shared location field for uploads and appointments | #413 | Alaa |
+| **P0** | [#306](https://github.com/Amber-2-0/amber/issues/306) Upload Audio: the Add button in the add-person popup is never enabled | #374 | Lou-Anne |
+| **P0** | [#267](https://github.com/Amber-2-0/amber/issues/267) Upload Text: fix related people and location | #383 | Mary |
+| **P0** | [#341](https://github.com/Amber-2-0/amber/issues/341) Person page is patient-only but caregivers can open it | #357 | Camille |
+| **P0** | [#343](https://github.com/Amber-2-0/amber/issues/343) Caregiver Home reloads every time you open it | #384 | Meili |
+| **P0** | [#330](https://github.com/Amber-2-0/amber/issues/330) Go somewhere: move the memories to the bottom | #349 | Neha |
+| **P0** | [#305](https://github.com/Amber-2-0/amber/issues/305) Show texts on a person's page | #382 | Mary |
+| **P0** | Map: open texts from the media popup | #382 | Meili |
+| **P0** | [#334](https://github.com/Amber-2-0/amber/issues/334) Calendar: show today in another colour or in bold | #372 | Meili |
+| **P0** | [#60](https://github.com/Amber-2-0/amber/issues/60) End-to-end test: memories on the patient's map | #352 | Neha |
+| **P0** | [#35](https://github.com/Amber-2-0/amber/issues/35) End-to-end test: uploading audio through data/media | #374 | Viktor |
+| **P0** | [#52](https://github.com/Amber-2-0/amber/issues/52) Upload Picture: show the chosen picture | #360 | Lou-Anne |
+| **P0** | [#314](https://github.com/Amber-2-0/amber/issues/314) Searching “EPFL” saves the street address | #350, #351 | Neha |
+| **P0** | [#335](https://github.com/Amber-2-0/amber/issues/335) Amber shouldn't be presented as a person | #376 | Meili |
+| **P1** | [#298](https://github.com/Amber-2-0/amber/issues/298) Location field: “Enter an address”, places listed under it | #348 | Neha |
+
+</details>
+
+---
+
+## Previous report — 13 December
+
+<details>
+<summary>Open the 13 December report</summary>
+
+### At a glance
 
 Of the 33 tasks from UX testing still in the plan:
 
@@ -18,7 +91,7 @@ Of the 33 tasks from UX testing still in the plan:
 
 ---
 
-## Where each task stands
+### Where each task stands
 
 Click a group to open its list. “Who” is the person doing it.
 
@@ -83,6 +156,8 @@ Fixed by 10 December:
 | **P0** | [#342](https://github.com/Amber-2-0/amber/issues/342) Screens show text while loading that changes once loaded | 10 | Mary |
 | **P1** | [#232](https://github.com/Amber-2-0/amber/issues/232) Shared people picker | 10 | Alaa |
 | **P1** | [#337](https://github.com/Amber-2-0/amber/issues/337) UI conventions: add the rules for centring titles | 10 | Meili |
+
+</details>
 
 </details>
 
